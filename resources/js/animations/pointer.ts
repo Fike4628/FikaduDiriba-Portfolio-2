@@ -1,17 +1,23 @@
 import { gsap, select } from './core';
 
-/** Lights a card where the pointer is. CSS draws the light from --x and --y. */
+/**
+ * Lights a card where the pointer is. CSS draws the light from --x and --y.
+ * Skill cards share one light, so it spills over to the cards next to it.
+ */
 function initSpotlights(): void {
     document.addEventListener(
         'pointermove',
         (event) => {
-            const card = (event.target as Element).closest<HTMLElement>('.spotlight');
+            const target = event.target as Element;
+            const skills = target.closest('[data-skills]');
+            const card = target.closest<HTMLElement>('.spotlight');
+            const cards = skills ? select('.spotlight', skills) : card ? [card] : [];
+            const boxes = cards.map((element) => element.getBoundingClientRect());
 
-            if (card) {
-                const { left, top } = card.getBoundingClientRect();
-                card.style.setProperty('--x', `${event.clientX - left}px`);
-                card.style.setProperty('--y', `${event.clientY - top}px`);
-            }
+            cards.forEach((element, index) => {
+                element.style.setProperty('--x', `${event.clientX - boxes[index].left}px`);
+                element.style.setProperty('--y', `${event.clientY - boxes[index].top}px`);
+            });
         },
         { passive: true },
     );

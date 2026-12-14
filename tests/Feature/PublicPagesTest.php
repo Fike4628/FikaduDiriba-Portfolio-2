@@ -30,7 +30,7 @@ class PublicPagesTest extends TestCase
 
         $this->get(route('home'))->assertOk()->assertSeeInOrder([
             'id="intro"', 'id="home"', 'Turning Ideas Into Real Solutions.', '15+', 'id="about"', 'id="skills"', 'Laravel (PHP)',
-            'id="projects"', 'Rental House System', 'id="architecture"', 'id="experience"', 'Haramaya University',
+            'id="projects"', 'Rental House System', 'id="architecture"', 'no live server connection', 'REST API + authorization', 'id="experience"', 'Haramaya University',
             'id="services"', 'id="resume"', 'id="contact"',
         ], false);
     }

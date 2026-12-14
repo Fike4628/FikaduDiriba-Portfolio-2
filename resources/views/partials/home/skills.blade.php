@@ -1,20 +1,44 @@
-<section id="skills" data-nav-section class="section">
-    <div class="wrap flex flex-col gap-8">
+@php
+    $categories = $skills->pluck('category')->unique()->values();
+    $categoryIcons = ['frontend' => 'code-xml', 'backend' => 'server', 'database' => 'database', 'tools' => 'terminal'];
+@endphp
+<section id="skills" data-nav-section data-pause-offscreen class="section overflow-clip">
+    <canvas data-stars class="pointer-events-none absolute inset-0 size-full text-ink" aria-hidden="true"></canvas>
+
+    <div class="wrap relative flex flex-col gap-10">
         <div class="flex flex-wrap items-end justify-between gap-6">
             <x-section-heading title="My Skills" subtitle="Technologies & Tools I Work With" />
             <div class="needs-js flex flex-wrap gap-2" role="group" aria-label="Filter skills">
-                @foreach (['all' => 'All', ...$skills->pluck('category')->unique()->mapWithKeys(fn ($category) => [$category->value => $category->label()])] as $value => $label)
-                    <button type="button" data-skill-filter="{{ $value }}" aria-pressed="{{ $value === 'all' ? 'true' : 'false' }}" class="min-h-11 rounded-lg border border-line px-4 text-sm font-medium hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent">{{ $label }}</button>
+                <button type="button" data-skill-filter="all" aria-pressed="true" class="skill-filter">
+                    <x-icon name="layers" class="size-4!" />
+                    All
+                </button>
+                @foreach ($categories as $category)
+                    <button type="button" data-skill-filter="{{ $category->value }}" aria-pressed="false" class="skill-filter" style="--turn: {{ $loop->index }}">
+                        <x-icon :name="$categoryIcons[$category->value]" class="size-4!" />
+                        {{ $category->label() }}
+                    </button>
                 @endforeach
             </div>
         </div>
 
-        <ul data-skills class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <ul data-skills class="skills">
             @foreach ($skills as $skill)
                 <li data-skill-category="{{ $skill->category->value }}" data-flip-id="skill-{{ $skill->id }}">
-                    <div class="panel panel-hover spotlight group flex h-full flex-col items-center gap-4 px-3 py-7 text-center font-medium" data-tilt="9">
-                        <x-icon set="tech" :name="$skill->icon" class="size-11! skill-icon" />
-                        {{ $skill->name }}
+                    <div class="skill" style="--turn: {{ $categories->search($skill->category) }}; --i: {{ $loop->index }}">
+                        <div class="skill-card spotlight group" data-tilt="7">
+                            <span class="skill-glow" aria-hidden="true"></span>
+                            <span class="skill-scan" aria-hidden="true"></span>
+                            <span class="skill-edge" aria-hidden="true"></span>
+                            <span class="skill-corners" aria-hidden="true"></span>
+                            <span class="skill-number" aria-hidden="true">{{ sprintf('%02d', $loop->iteration) }}</span>
+                            <p class="skill-text">
+                                <span class="font-bold">{{ $skill->name }}</span>
+                                <span class="text-muted">{{ $skill->category->label() }}</span>
+                            </p>
+                            <span class="skill-float"><x-icon set="tech" :name="$skill->icon" class="skill-icon" /></span>
+                        </div>
+                        <span class="skill-ladder" aria-hidden="true"></span>
                     </div>
                 </li>
             @endforeach

@@ -34,6 +34,11 @@ export function initSkills(): void {
                 select('.skill-icon', grid),
                 { scale: 0, rotation: -40, ease: 'back.out(2)', stagger: 0.06, clearProps: 'transform' },
                 0.2,
+            )
+            .from(
+                select('.skill-ladder', grid),
+                { scaleY: 0, transformOrigin: 'bottom', duration: 1.2, stagger: 0.06, clearProps: 'transform,transformOrigin' },
+                0.3,
             );
 
         playOnEnter(entrance, grid, 'top 85%');

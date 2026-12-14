@@ -104,6 +104,15 @@ export function initGallery(): void {
     new ResizeObserver(update).observe(gallery);
 }
 
+/** Endless CSS animations rest while their section is out of view, to save battery. */
+export function initOffscreenPause(): void {
+    const observer = new IntersectionObserver((entries) =>
+        entries.forEach(({ target, isIntersecting }) => target.toggleAttribute('data-offscreen', !isIntersecting)),
+    );
+
+    document.querySelectorAll('[data-pause-offscreen]').forEach((section) => observer.observe(section));
+}
+
 type Transition = (update: () => void) => void;
 
 let transitionSkills: Transition = (update) => update();

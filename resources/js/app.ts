@@ -1,7 +1,7 @@
 import { initArchitecture } from './architecture';
 import { initCanvases } from './canvases';
 import { initContactForm } from './contact';
-import { initGallery, initNavigation, initSkillFilter, initTheme } from './interface';
+import { initGallery, initNavigation, initOffscreenPause, initSkillFilter, initTheme } from './interface';
 import { initIntro } from './intro';
 import { prefersReducedMotion } from './motion';
 import { initTerminal } from './terminal';
@@ -10,6 +10,7 @@ initIntro();
 initTheme();
 initNavigation();
 initSkillFilter();
+initOffscreenPause();
 initGallery();
 initContactForm();
 initArchitecture();
