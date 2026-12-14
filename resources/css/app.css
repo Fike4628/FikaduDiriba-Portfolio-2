@@ -1,0 +1,1483 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../js/**/*.ts';
+
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+@theme inline {
+    --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+
+    --color-page: var(--page);
+    --color-panel: var(--panel);
+    --color-raised: var(--raised);
+    --color-line: var(--line);
+    --color-ink: var(--ink);
+    --color-muted: var(--muted);
+    --color-accent: var(--accent);
+    --color-sky: var(--sky);
+    --color-on-accent: var(--on-accent);
+    --color-danger: var(--danger);
+}
+
+:root {
+    color-scheme: dark;
+    --page: #0b1213;
+    --panel: #10191b;
+    --raised: #16222480;
+    --line: #2dd4bf2e;
+    --ink: #f5f0e6;
+    --muted: #a7b4b1;
+    --accent: #2dd4bf;
+    --sky: #38cdf0;
+    --on-accent: #04211d;
+    --danger: #fb8a7e;
+    --glow: 0 0 1.75rem #2dd4bf40;
+}
+
+:root[data-theme='light'] {
+    color-scheme: light;
+    --page: #f5f0e6;
+    --panel: #fcf9f2;
+    --raised: #e9e2d2a6;
+    --line: #0f766e38;
+    --ink: #15211f;
+    --muted: #4b5a56;
+    --accent: #0f766e;
+    --sky: #0b6a86;
+    --on-accent: #f5f0e6;
+    --danger: #b3261e;
+    --glow: 0 0.5rem 1.5rem #0f766e26;
+}
+
+@view-transition {
+    navigation: auto;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 4rem;
+    }
+
+    body {
+        background: var(--page);
+        color: var(--ink);
+        overflow-x: clip;
+    }
+
+    h1,
+    h2,
+    h3 {
+        text-wrap: balance;
+    }
+
+    a,
+    button,
+    summary,
+    input,
+    textarea,
+    select {
+        outline-offset: 3px;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--accent);
+    }
+
+    button:not(:disabled) {
+        cursor: pointer;
+    }
+
+    ::selection {
+        background: var(--accent);
+        color: var(--on-accent);
+    }
+}
+
+@layer components {
+    .wrap {
+        width: 100%;
+        max-width: 76rem;
+        margin-inline: auto;
+        padding-inline: 1.25rem;
+    }
+
+    @media (min-width: 48rem) {
+        .wrap {
+            padding-inline: 2rem;
+        }
+    }
+
+    .section {
+        position: relative;
+        padding-block: 4.5rem;
+        border-top: 1px solid var(--line);
+    }
+
+    @media (min-width: 64rem) {
+        .section {
+            padding-block: 6.5rem;
+        }
+    }
+
+    .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 0.875rem;
+    }
+
+    .panel-hover {
+        transition:
+            border-color 0.25s,
+            box-shadow 0.25s,
+            transform 0.25s;
+    }
+
+    .panel-hover:hover,
+    .panel-hover:focus-within {
+        border-color: var(--accent);
+        box-shadow: var(--glow);
+        transform: translateY(-4px);
+    }
+
+    .text-gradient {
+        background: linear-gradient(90deg, var(--accent), var(--sky));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 2.75rem;
+        padding: 0.5rem 1.25rem;
+        border-radius: 0.625rem;
+        border: 1px solid var(--accent);
+        font-weight: 500;
+        white-space: nowrap;
+        transition:
+            background-color 0.2s,
+            box-shadow 0.2s,
+            color 0.2s,
+            transform 0.15s;
+    }
+
+    .button-solid {
+        background: var(--accent);
+        color: var(--on-accent);
+    }
+
+    .button-solid:hover {
+        box-shadow: var(--glow);
+        background: color-mix(in oklab, var(--accent) 88%, var(--ink));
+    }
+
+    .button-outline {
+        color: var(--ink);
+    }
+
+    .button-outline:hover {
+        background: color-mix(in oklab, var(--accent) 14%, transparent);
+    }
+
+    .button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    /* A band of light crosses solid buttons on hover. */
+    .button-solid {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .button-solid::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(105deg, transparent 35%, #ffffff59 50%, transparent 65%);
+        transform: translateX(-110%);
+    }
+
+    .button-solid:hover:not(:disabled)::after {
+        transform: translateX(110%);
+        transition: transform 0.7s ease-out;
+    }
+
+    .button:active:not(:disabled) {
+        transform: scale(0.97);
+    }
+
+    .button .icon {
+        transition: transform 0.2s;
+    }
+
+    .button:hover .icon-nudge {
+        transform: translateX(3px);
+    }
+
+    .chip {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 0.375rem;
+        padding: 0.125rem 0.5rem;
+        font-size: 0.8125rem;
+        color: var(--accent);
+        background: color-mix(in oklab, var(--accent) 12%, transparent);
+    }
+
+    .field {
+        width: 100%;
+        min-height: 2.75rem;
+        padding: 0.625rem 0.875rem;
+        border-radius: 0.5rem;
+        border: 1px solid color-mix(in oklab, var(--muted) 45%, transparent);
+        background: var(--page);
+        color: var(--ink);
+    }
+
+    .field::placeholder {
+        color: var(--muted);
+        opacity: 1;
+    }
+
+    .field:focus {
+        border-color: var(--accent);
+    }
+
+    .field[aria-invalid='true'] {
+        border-color: var(--danger);
+    }
+
+    .icon {
+        display: inline-block;
+        flex: none;
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    .icon > svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    .icon-mono > svg {
+        fill: currentColor;
+    }
+
+    .prose-text {
+        max-width: 65ch;
+        line-height: 1.7;
+        color: var(--muted);
+    }
+}
+
+/* ---------- Navigation ---------- */
+
+.nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    font-size: 0.9375rem;
+    transition: color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link[aria-current] {
+    color: var(--accent);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    inset: auto 0.75rem 0.25rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 0.75rem var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+}
+
+.nav-link[aria-current]::after {
+    transform: scaleX(1);
+}
+
+@media (max-width: 63.99rem) {
+    .nav-link::after {
+        display: none;
+    }
+}
+
+/* Without JavaScript the menu cannot be toggled, so it simply stays visible. */
+html:not(.js) .needs-js {
+    display: none;
+}
+
+@media (max-width: 63.99rem) {
+    html:not(.js) #site-menu {
+        display: flex;
+        flex-flow: row wrap;
+        position: static;
+        width: 100%;
+    }
+
+    html:not(.js) .site-header-row {
+        height: auto;
+        flex-wrap: wrap;
+    }
+}
+
+/* Reading progress, driven by the scroll position without any JavaScript. */
+@supports (animation-timeline: scroll()) {
+    .read-progress {
+        position: absolute;
+        inset: auto 0 -1px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent), var(--sky));
+        transform-origin: left;
+        animation: fill linear both;
+        animation-timeline: scroll(root);
+    }
+}
+
+/* ---------- Logo ---------- */
+
+.logo-ring {
+    transform-origin: center;
+    animation: spin 9s linear infinite;
+}
+
+/* ---------- Intro ---------- */
+
+#intro {
+    display: none;
+}
+
+.show-intro #intro {
+    display: grid;
+}
+
+.show-intro body {
+    overflow: hidden;
+}
+
+#intro.is-leaving {
+    opacity: 0;
+    transform: scale(1.04);
+    transition:
+        opacity 0.45s ease,
+        transform 0.45s ease;
+    pointer-events: none;
+}
+
+.intro-letter {
+    display: inline-block;
+    animation: letter-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(0.15s + var(--i) * 55ms);
+}
+
+.intro-rise {
+    animation: rise 0.55s ease-out both;
+    animation-delay: var(--delay, 0s);
+}
+
+.intro-progress {
+    transform-origin: left;
+    animation: fill 1.7s 0.3s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+
+/* ---------- Hero ---------- */
+
+.hero-portrait {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent),
+        linear-gradient(180deg, transparent, #000 10%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent),
+        linear-gradient(180deg, transparent, #000 10%);
+    mask-composite: intersect;
+}
+
+[data-theme='light'] .hero-portrait {
+    -webkit-mask-image: none;
+    mask-image: none;
+    border-radius: 1.5rem;
+}
+
+.hero-rise {
+    animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Each line slides up from behind its own edge. The padding keeps descenders inside the mask. */
+.hero-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+}
+
+.hero-line > span {
+    display: block;
+    animation: line-up 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--delay, 0s);
+}
+
+.hero-wipe {
+    animation: wipe 1s cubic-bezier(0.65, 0, 0.35, 1) both;
+    animation-delay: var(--delay, 0s);
+}
+
+.hero-portrait-in {
+    animation: settle 1.3s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-float {
+    animation: float 7s 1.4s ease-in-out infinite alternate;
+}
+
+.hero-spark {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 1rem 0.25rem color-mix(in oklab, var(--accent) 60%, transparent);
+    animation: glow 3s var(--delay, 0s) ease-in-out infinite alternate;
+}
+
+/* Held back until the intro leaves, so the entrance is actually seen. */
+.show-intro :is(.hero-rise, .hero-line > span, .hero-wipe, .hero-portrait-in) {
+    animation: none;
+}
+
+/* Sits behind the portrait, whose soft edges let the pulse show through. */
+.hero-glow {
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--accent) 45%, transparent), transparent);
+    scale: 1.25;
+    animation: glow 5s ease-in-out infinite alternate;
+}
+
+/* ---------- Skills ---------- */
+
+.group:hover > .skill-icon {
+    animation: wiggle 0.5s ease-out forwards;
+}
+
+/* ---------- Projects ---------- */
+
+/* One row that scrolls sideways natively. Three cards fill it on desktop; the next one peeks in on smaller screens. */
+.gallery {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(85%, 22rem);
+    gap: 1.5rem;
+    margin: -1.5rem -1.25rem;
+    padding: 1.5rem 1.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: none;
+}
+
+.gallery > * {
+    scroll-snap-align: start;
+}
+
+@media (min-width: 64rem) {
+    .gallery {
+        grid-auto-columns: calc((100% - 3rem) / 3);
+    }
+}
+
+.project-details {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: end;
+    padding: 1.25rem;
+    font-size: 0.9375rem;
+    color: #f5f0e6;
+    background: linear-gradient(to top, #04100ff2 30%, #04100f99);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.project-details > span {
+    transform: translateY(1rem);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-chip {
+    transition:
+        background-color 0.25s calc(var(--i) * 60ms),
+        color 0.25s calc(var(--i) * 60ms);
+}
+
+@media (hover: hover) {
+    .project-card:hover .project-details {
+        opacity: 1;
+    }
+
+    .project-card:hover .project-details > span {
+        transform: none;
+    }
+
+    .project-card:hover .project-chip {
+        background: var(--accent);
+        color: var(--on-accent);
+    }
+}
+
+.project-card:has(:focus-visible) .project-details {
+    opacity: 1;
+}
+
+.project-card:has(:focus-visible) .project-details > span {
+    transform: none;
+}
+
+/* ---------- Pointer light on cards (position set by animations/pointer.ts) ---------- */
+
+.spotlight {
+    position: relative;
+}
+
+.spotlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(16rem circle at var(--x, 50%) var(--y, 0%), color-mix(in oklab, var(--accent) 16%, transparent), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+}
+
+.spotlight:hover::before {
+    opacity: 1;
+}
+
+/* ---------- Decoration ---------- */
+
+.dot-grid {
+    background-image: radial-gradient(var(--accent) 1.5px, transparent 1.5px);
+    background-size: 14px 14px;
+    opacity: 0.5;
+}
+
+/* ---------- Timeline ---------- */
+
+.timeline-line {
+    transform-origin: top;
+}
+
+.timeline-dot {
+    box-shadow:
+        0 0 0 4px var(--page),
+        0 0 0 5px var(--accent);
+}
+
+/* Curved journey. Small screens: a list beside a winding line. Desktop: milestones placed on one sweeping curve. */
+.journey {
+    position: relative;
+    --ribbon: color-mix(in oklab, var(--accent) 14%, transparent);
+}
+
+.journey-track {
+    stroke: var(--ribbon);
+}
+
+.journey-line {
+    stroke: var(--accent);
+}
+
+.journey-curve {
+    display: none;
+}
+
+.journey-item {
+    position: relative;
+    min-height: 9rem;
+    padding: 0 0 2.5rem 4.5rem;
+}
+
+.journey-wind {
+    position: absolute;
+    inset: 0.75rem auto -0.75rem 0;
+    width: 3rem;
+    height: 100%;
+    overflow: visible;
+}
+
+.journey-wind path {
+    stroke-width: 18px;
+}
+
+.journey-item:nth-child(even) .journey-wind {
+    transform: scaleX(-1);
+}
+
+.journey-item:last-child .journey-wind {
+    display: none;
+}
+
+.journey-item:last-child {
+    min-height: 0;
+    padding-bottom: 0;
+}
+
+.journey-dot {
+    position: absolute;
+    top: 0.75rem;
+    left: 1.5rem;
+    z-index: 1;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 999px;
+    background: #f5f0e6;
+    box-shadow:
+        0 0 0 0.3125rem var(--accent),
+        0 0 1.25rem 0.375rem color-mix(in oklab, var(--accent) 70%, transparent);
+    translate: -50% -50%;
+    transition:
+        scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.4s,
+        box-shadow 0.4s;
+}
+
+.journey-stem {
+    display: none;
+}
+
+.journey-text > * {
+    transition:
+        opacity 0.55s ease-out,
+        translate 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(0.12s + var(--i, 0) * 0.09s);
+}
+
+/* "is-armed" is added by the motion layer, so without it every milestone is simply lit. */
+.journey.is-armed .journey-item:not(.is-lit) .journey-dot {
+    scale: 0.5;
+    background: var(--muted);
+    box-shadow: 0 0 0 0.3125rem var(--panel);
+}
+
+.journey.is-armed .journey-item:not(.is-lit) .journey-text > * {
+    opacity: 0;
+    translate: 0 1rem;
+}
+
+@media (min-width: 64rem) {
+    .journey {
+        aspect-ratio: 2400 / 1390;
+        margin-top: 3rem;
+    }
+
+    .journey-curve {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+    }
+
+    .journey-wind {
+        display: none;
+    }
+
+    /* --x and --y are the milestone's place on the curve, in percent. */
+    .journey-item,
+    .journey-item:last-child {
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        width: 22rem;
+        min-height: 0;
+        padding: 0;
+    }
+
+    .journey-dot {
+        top: 0;
+        left: 0;
+        box-shadow: 0 0 1.25rem 0.375rem color-mix(in oklab, #f5f0e6 55%, transparent);
+    }
+
+    .journey.is-armed .journey-item:not(.is-lit) .journey-dot {
+        box-shadow: none;
+    }
+
+    .journey-stem {
+        display: block;
+        position: absolute;
+        bottom: 0;
+        left: -1px;
+        width: 2px;
+        height: 4.25rem;
+        background: var(--accent);
+        transform-origin: bottom;
+        transition: scale 0.45s ease-out;
+    }
+
+    .journey.is-armed .journey-item:not(.is-lit) .journey-stem {
+        scale: 1 0;
+    }
+
+    .journey-text {
+        position: absolute;
+        bottom: 4.25rem;
+        left: -1px;
+        width: 100%;
+        padding-left: 0.875rem;
+        border-left: 2px solid transparent;
+    }
+
+    /* The lower arm runs down to the left, so its text hangs on the other side of the stem. */
+    .journey-item.is-lower .journey-text {
+        right: calc(100% - 1px);
+        left: auto;
+        padding: 0 0.875rem 0 0;
+        text-align: right;
+    }
+}
+
+/* ---------- Resume preview ---------- */
+
+.resume-preview {
+    position: relative;
+    display: block;
+    width: min(100%, 24rem);
+    margin-inline: auto;
+}
+
+/* Two blank sheets fan out behind the front page. */
+.resume-sheet {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--line);
+    border-radius: 0.875rem;
+    background: var(--panel);
+    transform: translateX(calc(var(--lift) * 0.75rem)) rotate(calc(var(--lift) * 3deg));
+    transition:
+        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.3s;
+}
+
+.resume-front {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    transform: none;
+    box-shadow: 0 1.5rem 3rem -1rem #00000059;
+}
+
+.resume-rule {
+    height: 1px;
+    background: var(--line);
+}
+
+.resume-preview:hover .resume-sheet:not(.resume-front) {
+    transform: translateX(calc(var(--lift) * 1.5rem)) rotate(calc(var(--lift) * 5deg));
+}
+
+.resume-preview:hover .resume-front {
+    border-color: var(--accent);
+}
+
+.download-button:hover .icon {
+    animation: drop 0.6s ease-in-out;
+}
+
+/*
+ * A sheet of paper that reproduces the owner's CV, so it keeps its own colours in both themes.
+ * 1u is one pixel of the original A4 page, 794 wide and 1123 tall; everything scales with the sheet.
+ */
+.cv-sheet {
+    container-type: inline-size;
+    max-width: 56rem;
+    margin-inline: auto;
+}
+
+.cv {
+    --u: calc(100cqw / 794);
+    display: grid;
+    grid-template: 'side head' auto 'side main' 1fr / calc(262 * var(--u)) 1fr;
+    min-height: calc(1122 * var(--u));
+    background: #fff;
+    color: #3d3d3a;
+    font-family: 'Inter', var(--font-sans);
+    font-size: calc(12.5 * var(--u));
+    line-height: 1.55;
+    box-shadow: 0 1.5rem 3rem -1rem #00000059;
+    print-color-adjust: exact;
+
+    header {
+        grid-area: head;
+        padding: calc(40 * var(--u)) calc(40 * var(--u)) calc(34 * var(--u));
+        background: #0f766e;
+        color: #fff;
+
+        p {
+            margin-top: calc(7 * var(--u));
+            color: #d5f0ec;
+            font-size: calc(14 * var(--u));
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: 0.265em;
+            text-transform: uppercase;
+        }
+    }
+
+    h1 {
+        font-size: calc(40 * var(--u));
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+    }
+
+    h2 {
+        margin-block: calc(24.5 * var(--u)) calc(10 * var(--u));
+        padding-bottom: calc(10 * var(--u));
+        border-bottom: calc(1.5 * var(--u)) solid;
+        color: #0f766e;
+        font-size: calc(14 * var(--u));
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        break-after: avoid;
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    h3 {
+        font-weight: 700;
+        break-after: avoid;
+    }
+
+    p,
+    li {
+        break-inside: avoid;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+    aside {
+        grid-area: side;
+        padding: calc(40 * var(--u)) calc(28 * var(--u));
+        background: #141413;
+        color: #faf9f5;
+        line-height: calc(18 * var(--u));
+
+        img {
+            width: calc(148 * var(--u));
+            height: calc(148 * var(--u));
+            margin: 0 auto calc(24 * var(--u));
+            padding: calc(5 * var(--u));
+            border: calc(3 * var(--u)) solid #2dd4bf;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        h2 {
+            margin-block: calc(23 * var(--u)) calc(10.5 * var(--u));
+            padding-bottom: calc(8 * var(--u));
+            border-bottom: calc(1 * var(--u)) solid #3a3a37;
+            color: #2dd4bf;
+            font-size: calc(13 * var(--u));
+            font-weight: 700;
+            letter-spacing: 0.165em;
+        }
+
+        h3 {
+            margin-bottom: calc(2 * var(--u));
+        }
+
+        h3 + p {
+            color: #c9c7be;
+            line-height: calc(21 * var(--u));
+        }
+
+        h4 {
+            margin-block: calc(9 * var(--u)) calc(1.5 * var(--u));
+            color: #5eead4;
+            font-size: calc(12 * var(--u));
+            font-weight: 600;
+        }
+
+        h2 + h4 {
+            margin-top: 0;
+        }
+
+        li + li {
+            margin-top: calc(8 * var(--u));
+        }
+
+        .cv-pair + .cv-pair {
+            margin-top: calc(5 * var(--u));
+        }
+    }
+}
+
+.cv-main {
+    grid-area: main;
+    padding: calc(32 * var(--u)) calc(40 * var(--u)) calc(40 * var(--u));
+
+    /* Title and date share a line when they fit; otherwise the date drops below instead of overlapping. */
+    h3 {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        column-gap: calc(12 * var(--u));
+        margin-top: calc(10 * var(--u));
+        color: #1a1a1a;
+        font-size: calc(13.5 * var(--u));
+        line-height: calc(21 * var(--u));
+    }
+
+    /* A heading that carries a date is slightly larger. */
+    h3:has(.cv-aside) {
+        font-size: calc(14 * var(--u));
+    }
+
+    h2 + h3 {
+        margin-top: 0;
+    }
+
+    h3 + p {
+        margin-top: calc(1 * var(--u));
+    }
+
+    h3 + p:has(> strong) {
+        margin-top: calc(4 * var(--u));
+    }
+
+    ul {
+        margin-top: calc(8 * var(--u));
+        padding-left: calc(18 * var(--u));
+        list-style: disc;
+    }
+
+    li + li {
+        margin-top: calc(3 * var(--u));
+    }
+
+    strong {
+        color: #0f766e;
+        font-weight: 600;
+    }
+
+    em {
+        display: block;
+        margin-top: calc(11 * var(--u));
+        color: #5f5e5a;
+        font-size: calc(12 * var(--u));
+    }
+
+    .cv-aside {
+        color: #5f5e5a;
+        font-size: calc(12 * var(--u));
+        font-weight: 400;
+    }
+}
+
+.cv-contact {
+    display: flex;
+    gap: calc(9 * var(--u));
+
+    svg {
+        flex: none;
+        width: calc(15 * var(--u));
+        height: calc(15 * var(--u));
+        margin-top: calc(1.5 * var(--u));
+        color: #2dd4bf;
+    }
+}
+
+.cv-pair {
+    display: flex;
+    justify-content: space-between;
+
+    .cv-aside {
+        color: #b0aea5;
+    }
+}
+
+/* Shrunk to a phone the text would be too small to read, so the columns stack at a readable size. */
+@container (width < 38rem) {
+    .cv {
+        --u: 1.2px;
+        grid-template: 'head' 'side' 'main' / 1fr;
+        min-height: 0;
+
+        header {
+            padding: calc(28 * var(--u)) calc(20 * var(--u));
+
+            p {
+                font-size: min(calc(14 * var(--u)), 3.9cqw);
+            }
+        }
+
+        h1 {
+            font-size: min(calc(40 * var(--u)), 10.5cqw);
+        }
+
+        aside,
+        .cv-main {
+            padding-inline: calc(20 * var(--u));
+        }
+    }
+}
+
+/* ---------- Contact ---------- */
+
+.floating-field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.floating-field .field {
+    padding-top: 1.5rem;
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.floating-field .field:focus {
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 18%, transparent);
+}
+
+.floating-field label {
+    position: absolute;
+    top: 0.9375rem;
+    left: 0.9375rem;
+    color: var(--muted);
+    transform-origin: left top;
+    transition:
+        transform 0.2s ease-out,
+        color 0.2s;
+    pointer-events: none;
+}
+
+.floating-field .field:focus ~ label,
+.floating-field .field:not(:placeholder-shown) ~ label {
+    transform: translateY(-0.625rem) scale(0.8);
+}
+
+.floating-field .field:focus ~ label {
+    color: var(--accent);
+}
+
+.field[aria-invalid='true'] {
+    animation: shake 0.35s ease-out;
+}
+
+/* Runs each time a message appears, because an empty one is not displayed. */
+.field-error:not(:empty) {
+    animation: message-in 0.3s ease-out;
+}
+
+[data-sending] .send-icon {
+    animation: fly 0.9s ease-in infinite;
+}
+
+.contact-success:not([hidden]) {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    text-align: center;
+    outline: none;
+    animation: rise 0.5s ease-out;
+}
+
+/* After a submit without JavaScript the form is absent, so the confirmation sets the card's height. */
+form[hidden] + .contact-success {
+    min-height: 22rem;
+    position: relative;
+}
+
+.success-check {
+    width: 5.5rem;
+    color: var(--accent);
+    filter: drop-shadow(0 0 1rem color-mix(in oklab, var(--accent) 55%, transparent));
+}
+
+.success-check > * {
+    stroke-dasharray: 1;
+    animation: draw 0.7s ease-out backwards;
+}
+
+.success-check > path {
+    animation: draw 0.35s 0.6s ease-out backwards;
+}
+
+/* ---------- Footer ---------- */
+
+.footer-link {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    background: linear-gradient(var(--accent), var(--accent)) no-repeat left 70% / 0 1px;
+    transition:
+        color 0.2s,
+        background-size 0.3s ease-out;
+}
+
+.footer-link:hover {
+    color: var(--accent);
+    background-size: 100% 1px;
+}
+
+.social-link {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid var(--line);
+    border-radius: 0.875rem;
+    background: var(--panel);
+    transition:
+        color 0.25s,
+        border-color 0.25s,
+        box-shadow 0.25s,
+        translate 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.social-link:hover,
+a.social-link:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent);
+    box-shadow: var(--glow);
+    translate: 0 -4px;
+}
+
+.social-link .icon {
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.social-link:hover .icon {
+    transform: rotate(-8deg) scale(1.15);
+}
+
+.back-to-top:hover .icon {
+    animation: lift 0.7s ease-in-out;
+}
+
+/* ---------- Architecture ---------- */
+
+.arch-node {
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s;
+}
+
+.arch-node.is-active {
+    border-color: var(--accent);
+    box-shadow: var(--glow);
+}
+
+.arch-part {
+    transition:
+        background-color 0.3s,
+        color 0.3s;
+}
+
+.arch-part.is-active {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.arch-wire {
+    --dash: color-mix(in oklab, var(--accent) 75%, transparent);
+    background: repeating-linear-gradient(90deg, var(--dash) 0 6px, transparent 6px 12px);
+    opacity: 0.45;
+    transition: opacity 0.3s;
+}
+
+/* Keeps travelling packets above the boxes they pass. */
+.arch-link {
+    z-index: 1;
+}
+
+/* The dashes only run on the wire that is carrying something. */
+.arch-link.is-active .arch-wire {
+    opacity: 1;
+    animation: wire 1s linear infinite;
+}
+
+.arch-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 0.875rem;
+    color: var(--accent);
+    background: color-mix(in oklab, var(--accent) 12%, transparent);
+}
+
+.arch-direction {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.3s;
+}
+
+.arch-direction.is-active {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+@media (max-width: 79.99rem) {
+    .arch-wire {
+        background: repeating-linear-gradient(180deg, var(--dash) 0 6px, transparent 6px 12px);
+    }
+
+    .arch-link.is-active .arch-wire {
+        animation-name: wire-down;
+    }
+}
+
+.arch-packet {
+    visibility: hidden;
+}
+
+[data-ui='error'] .arch-ui-status,
+.tone-error {
+    color: var(--danger);
+}
+
+[data-ui='success'] .arch-ui-status,
+.tone-success {
+    color: var(--accent);
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes spin {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(1.25rem);
+    }
+}
+
+@keyframes line-up {
+    from {
+        transform: translateY(112%);
+    }
+}
+
+@keyframes wipe {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes settle {
+    from {
+        opacity: 0;
+        transform: translateY(2rem) scale(0.94);
+    }
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes drop {
+    45% {
+        transform: translateY(5px);
+    }
+
+    70% {
+        transform: translateY(-2px);
+    }
+}
+
+@keyframes lift {
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes fly {
+    60% {
+        opacity: 1;
+        transform: translate(0.75rem, -0.75rem);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(1rem, -1rem);
+    }
+}
+
+@keyframes shake {
+    25% {
+        transform: translateX(-5px);
+    }
+
+    60% {
+        transform: translateX(4px);
+    }
+}
+
+@keyframes message-in {
+    from {
+        opacity: 0;
+        transform: translateY(-0.375rem);
+    }
+}
+
+@keyframes draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+}
+
+@keyframes wiggle {
+    40% {
+        transform: scale(1.22) rotate(-7deg);
+    }
+
+    70% {
+        transform: scale(1.12) rotate(5deg);
+    }
+
+    100% {
+        transform: scale(1.15);
+    }
+}
+
+@keyframes glow {
+    from {
+        opacity: 0.25;
+    }
+}
+
+@keyframes fill {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+@keyframes letter-in {
+    from {
+        opacity: 0;
+        transform: translateY(0.5em) rotate(6deg);
+        filter: blur(6px);
+    }
+}
+
+@keyframes wire {
+    to {
+        background-position-x: 12px;
+    }
+}
+
+@keyframes wire-down {
+    to {
+        background-position-y: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
+
+    .read-progress {
+        display: none;
+    }
+
+    @view-transition {
+        navigation: none;
+    }
+}
+
+@media print {
+    :root,
+    :root[data-theme='light'] {
+        color-scheme: light;
+        --page: #fff;
+        --panel: #fff;
+        --ink: #111;
+        --muted: #333;
+        --line: #bbb;
+        --accent: #0f766e;
+    }
+
+    /* Anything still waiting for its entrance must not print blank. */
+    [data-reveal],
+    [data-reveal-children] > *,
+    [data-media],
+    [data-words] > span {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    .cv-sheet {
+        max-width: none;
+    }
+
+    .cv {
+        box-shadow: none;
+    }
+}
