@@ -54,6 +54,15 @@ class PublicPagesTest extends TestCase
         $this->get(route('projects.index'))->assertSee('Featured Work')->assertSee('Archived Work');
     }
 
+    public function test_home_page_labels_only_upcoming_projects(): void
+    {
+        Project::factory()->featured()->create();
+        $this->get(route('home'))->assertDontSee('Coming soon');
+
+        Project::factory()->featured()->create(['is_upcoming' => true]);
+        $this->get(route('home'))->assertSee('Coming soon');
+    }
+
     public function test_project_page_shows_only_the_links_that_exist(): void
     {
         $project = Project::factory()->create(['demo_url' => 'https://demo.example.com']);

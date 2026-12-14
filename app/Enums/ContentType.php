@@ -111,6 +111,7 @@ enum ContentType: string
                 $this->url('demo_url', 'Live demo URL'),
                 $this->url('repository_url', 'GitHub URL'),
                 ['name' => 'is_featured', 'label' => 'Show on the home page', 'type' => 'checkbox', 'rules' => ['boolean']],
+                ['name' => 'is_upcoming', 'label' => 'Show a "Coming soon" label', 'type' => 'checkbox', 'rules' => ['boolean']],
             ],
             self::Skills => [
                 $this->text('name', 'Name'),

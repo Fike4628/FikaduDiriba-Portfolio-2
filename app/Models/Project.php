@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
-#[Fillable(['title', 'summary', 'description', 'technologies', 'image', 'demo_url', 'repository_url', 'is_featured', 'sort_order'])]
+#[Fillable(['title', 'summary', 'description', 'technologies', 'image', 'demo_url', 'repository_url', 'is_featured', 'is_upcoming', 'sort_order'])]
 class Project extends Model
 {
     /** @use HasFactory<ProjectFactory> */
@@ -47,6 +47,7 @@ class Project extends Model
         return [
             'technologies' => 'array',
             'is_featured' => 'boolean',
+            'is_upcoming' => 'boolean',
         ];
     }
 

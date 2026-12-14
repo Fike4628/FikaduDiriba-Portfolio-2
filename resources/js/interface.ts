@@ -76,34 +76,6 @@ export function initNavigation(): void {
     sections.forEach((section) => observer.observe(section));
 }
 
-/** Previous and next buttons for the project gallery, which scrolls natively by touch, wheel or keyboard. */
-export function initGallery(): void {
-    const gallery = document.querySelector<HTMLElement>('[data-gallery]');
-    const controls = document.querySelector<HTMLElement>('[data-gallery-controls]');
-
-    if (!gallery || !controls) {
-        return;
-    }
-
-    const buttons = controls.querySelectorAll<HTMLButtonElement>('[data-gallery-step]');
-    const update = (): void => {
-        const limit = gallery.scrollWidth - gallery.clientWidth;
-        controls.hidden = limit < 2;
-        buttons.forEach((button) => {
-            button.disabled = button.dataset.galleryStep === '1' ? gallery.scrollLeft >= limit - 2 : gallery.scrollLeft <= 2;
-        });
-    };
-
-    buttons.forEach((button) =>
-        button.addEventListener('click', () => {
-            const card = gallery.firstElementChild as HTMLElement;
-            gallery.scrollBy({ left: Number(button.dataset.galleryStep) * card.offsetWidth, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-        }),
-    );
-    gallery.addEventListener('scroll', update, { passive: true });
-    new ResizeObserver(update).observe(gallery);
-}
-
 /** Endless CSS animations rest while their section is out of view, to save battery. */
 export function initOffscreenPause(): void {
     const observer = new IntersectionObserver((entries) =>

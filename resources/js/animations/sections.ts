@@ -70,12 +70,12 @@ export function initSkills(): void {
     });
 }
 
-/** Projects: cards rise into the gallery one after another. Their images are handled by data-media. */
+/** Projects: the stack is dealt out one card after another. */
 export function initProjects(): void {
-    for (const gallery of select('[data-gallery]').filter(canEnter)) {
+    for (const stack of select('[data-stack]').filter(canEnter)) {
         playOnEnter(
-            gsap.from(gallery.children, { opacity: 0, y: 70, scale: 0.94, stagger: 0.12, duration: 1, clearProps: 'opacity,transform' }),
-            gallery,
+            gsap.from(stack.children, { opacity: 0, x: 90, y: 50, stagger: 0.12, duration: 1, clearProps: 'opacity,transform' }),
+            stack,
             'top 85%',
         );
     }
