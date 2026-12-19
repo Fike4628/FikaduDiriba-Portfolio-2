@@ -5,6 +5,7 @@ import { initContactForm } from './contact';
 import { initNavigation, initOffscreenPause, initSkillFilter, initTheme } from './interface';
 import { prefersReducedMotion } from './motion';
 import { initRoadHero } from './road-hero';
+import { initServiceRoad } from './service-road';
 import { initTerminal } from './terminal';
 
 initTheme();
@@ -16,6 +17,7 @@ initArchitecture();
 initTerminal();
 initCanvases();
 initRoadHero();
+initServiceRoad();
 initSignature();
 
 if (document.querySelector('#site') && !prefersReducedMotion()) {
