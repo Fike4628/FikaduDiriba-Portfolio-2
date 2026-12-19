@@ -84,29 +84,3 @@ export function initOffscreenPause(): void {
 
     document.querySelectorAll('[data-pause-offscreen]').forEach((section) => observer.observe(section));
 }
-
-type Transition = (update: () => void) => void;
-
-let transitionSkills: Transition = (update) => update();
-
-/** Lets the motion layer animate filtering. Without it, filtering is instant. */
-export function setSkillTransition(transition: Transition): void {
-    transitionSkills = transition;
-}
-
-export function initSkillFilter(): void {
-    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-skill-filter]');
-    const skills = document.querySelectorAll<HTMLElement>('[data-skill-category]');
-
-    buttons.forEach((button) =>
-        button.addEventListener('click', () => {
-            const category = button.dataset.skillFilter;
-            buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
-            transitionSkills(() =>
-                skills.forEach((skill) => {
-                    skill.hidden = category !== 'all' && skill.dataset.skillCategory !== category;
-                }),
-            );
-        }),
-    );
-}

@@ -53,13 +53,13 @@ export const profile: DeveloperProfile = {
     objective:
         'To grow as a full-stack developer by building reliable, user-friendly software that solves real-world problems.',
     location: 'Haramaya University, Ethiopia',
-    email: 'fiqadudiriba48@gmail.com',
+    email: 'fiqadudiriba4@gmail.com',
 
     education: [{ period: '2023 – Present', title: 'Software Engineering', organization: 'Haramaya University' }],
 
     journey: [
         { period: '2023 – 2026', title: 'Web Developer', organization: 'Personal Projects', detail: 'Building 15+ full-stack projects.' },
-        { period: '2025 – 2026', title: 'Intern / Junior Developer', detail: 'Gaining professional experience.' },
+        { period: 'Summer 2026', title: 'Software Development Intern (Remote)', organization: 'Sof Omar Technologies', detail: 'Built and improved features of web applications with a remote team, on both frontend and backend.' },
     ],
 
     skills: {

@@ -52,7 +52,7 @@ class PortfolioSeeder extends Seeder
                 'resume' => <<<'MARKDOWN'
                     ## Profile
 
-                    Fourth-year Software Engineering student at Haramaya University with hands-on experience building full-stack web applications with React.js, Node.js, Express.js and MySQL. Completed a remote software development internship at Sof Omar Technologies and built 15+ projects, including an exam-preparation platform and several management systems. Uses AI coding tools to work faster while understanding and owning the code. Seeking opportunities to contribute to a development team and grow as a software engineer.
+                    Fourth-year Software Engineering student at Haramaya University with hands-on experience building full-stack web applications with React.js, Node.js, Express.js and MySQL. Completed a remote software development internship at Sof Omar Technologies and built 15+ projects, including a social community app and several management systems. Uses AI coding tools to work faster while understanding and owning the code. Seeking opportunities to contribute to a development team and grow as a software engineer.
 
                     ## Experience
 
@@ -67,9 +67,9 @@ class PortfolioSeeder extends Seeder
 
                     ## Projects
 
-                    ### ExitPrep Management System
+                    ### Online Friendship Community
 
-                    Exam-preparation platform with learning resources, practice questions, mock exams and student progress tracking.
+                    Social networking web app (PWA) where members join with a one-time membership, make friends, communicate, share experiences and take part in community activities. [github.com/Fike4628/Online-Friendship-Community](https://github.com/Fike4628/Online-Friendship-Community)
 
                     ### Student Management System
 
@@ -91,7 +91,7 @@ class PortfolioSeeder extends Seeder
                     - [+251 917 859 951](tel:+251917859951)
                     - [fiqadudiriba4@gmail.com](mailto:fiqadudiriba4@gmail.com)
                     - Haramaya, Ethiopia
-                    - [fiqadu-diriba-portfolio.vercel.app](https://fiqadu-diriba-portfolio.vercel.app)
+                    - [fikadudiriba-portfolio-2.ethiodeploy.app](https://fikadudiriba-portfolio-2.ethiodeploy.app/)
                     - [github.com/Fike4628](https://github.com/Fike4628)
 
                     ## Education
@@ -130,10 +130,10 @@ class PortfolioSeeder extends Seeder
                     - Amharic | Fluent
                     - English | Fluent
                     MARKDOWN,
-                'resume_photo' => 'images/resume.jpg',
+                'resume_photo' => 'images/resume-face.jpg',
                 'highlights' => ['Software Engineering Student – HU', 'Full-Stack Developer', 'Open Source Contributor', 'AI Enthusiast'],
-                'more_skills' => 'Java, Python, C++, REST APIs, SRS, SSD …',
-                'email' => 'fiqadudiriba48@gmail.com',
+                'more_skills' => 'Java, Python, C++, REST APIs',
+                'email' => 'fiqadudiriba4@gmail.com',
                 'phones' => ['+251 917 859951', '+251 708 859951'],
                 'location' => 'Haramaya University, Ethiopia',
                 'hero_image' => 'images/hero.jpg',
@@ -142,7 +142,7 @@ class PortfolioSeeder extends Seeder
             Stat::class => [
                 ['value' => '15+', 'label' => 'Projects Completed'],
                 ['value' => '3+', 'label' => 'Years Learning'],
-                ['value' => '2+', 'label' => 'Years Experience'],
+                ['value' => '2+', 'label' => 'Years Building Projects'],
                 ['value' => '100%', 'label' => 'Passion'],
             ],
             Skill::class => [
@@ -161,30 +161,21 @@ class PortfolioSeeder extends Seeder
             ],
             Project::class => [
                 [
-                    'title' => 'Rental House System',
-                    'summary' => 'Manage rental properties easily.',
-                    'description' => 'A full-stack web application for managing rental properties, with a React interface, a Node.js backend and a MySQL database.',
-                    'technologies' => ['React', 'Node.js', 'MySQL'],
-                    'image' => 'images/rental-house.jpg',
-                    'repository_url' => 'https://github.com/Fike4628/Rental-house-system',
+                    'title' => 'Online Friendship Community',
+                    'summary' => 'A social community that installs like an app.',
+                    'description' => 'A social networking web app where members join with a one-time membership, make friends, communicate, share experiences and take part in community activities. It is a PWA, so it can be installed on a phone.',
+                    'technologies' => ['React', 'Vite', 'Tailwind CSS', 'PWA', 'Node.js', 'Express.js', 'Go', 'PostgreSQL'],
+                    'image' => 'images/friendship-community.jpg',
+                    'repository_url' => 'https://github.com/Fike4628/Online-Friendship-Community',
                     'is_featured' => true,
                 ],
                 [
-                    'title' => 'School Management',
-                    'summary' => 'Manage schools efficiently.',
-                    'description' => 'A full-stack web application for managing a school, with a React interface, a Node.js backend and a MySQL database.',
-                    'technologies' => ['React', 'Node.js', 'MySQL'],
-                    'image' => 'images/school.jpg',
-                    'repository_url' => 'https://github.com/Fike4628/sssms',
-                    'is_featured' => true,
-                ],
-                [
-                    'title' => 'Health Center System',
-                    'summary' => 'Digital health management.',
-                    'description' => 'A full-stack web application that brings health center management online, with a React interface, a Node.js backend and a MySQL database.',
-                    'technologies' => ['React', 'Node.js', 'MySQL'],
-                    'image' => 'images/health-center.jpg',
-                    'repository_url' => 'https://github.com/Fike4628/Sagure-HCMS',
+                    'title' => 'Sport League Hub',
+                    'summary' => 'The digital home of Sagure Town sports.',
+                    'description' => 'A full-stack platform that manages and promotes sports in Sagure Town, including football, athletics, taekwondo and youth sports. It brings together league management, statistics, media sharing, blogs and live interaction, with role-based access from visitor to super admin.',
+                    'technologies' => ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'PostgreSQL', 'Socket.IO', 'Cloudinary', 'JWT'],
+                    'image' => 'images/sport-league-hub.jpg',
+                    'repository_url' => 'https://github.com/Fike4628/Sagure-Town-eague-Hub',
                     'is_featured' => true,
                 ],
                 [
@@ -198,28 +189,37 @@ class PortfolioSeeder extends Seeder
                     'is_featured' => true,
                 ],
                 [
-                    'title' => 'Sport League Hub',
-                    'summary' => 'The digital home of Sagure Town sports.',
-                    'description' => 'A full-stack platform that manages and promotes sports in Sagure Town, including football, athletics, taekwondo and youth sports. It brings together league management, statistics, media sharing, blogs and live interaction, with role-based access from visitor to super admin.',
-                    'technologies' => ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'PostgreSQL', 'Socket.IO', 'Cloudinary', 'JWT'],
-                    'image' => 'images/sport-league-hub.jpg',
-                    'repository_url' => 'https://github.com/Fike4628/Sagure-Town-eague-Hub',
+                    'title' => 'Health Center System',
+                    'summary' => 'Digital health management.',
+                    'description' => 'A full-stack web application that brings health center management online, with a React interface, a Node.js backend and a MySQL database.',
+                    'technologies' => ['React', 'Node.js', 'MySQL'],
+                    'image' => 'images/health-center.jpg',
+                    'repository_url' => 'https://github.com/Fike4628/Sagure-HCMS',
                     'is_featured' => true,
                 ],
                 [
-                    'title' => 'Online Friendship Community',
-                    'summary' => 'A social community that installs like an app.',
-                    'description' => 'A social networking web app where members join with a one-time membership, make friends, communicate, share experiences and take part in community activities. It is a PWA, so it can be installed on a phone.',
-                    'technologies' => ['React', 'Vite', 'Tailwind CSS', 'PWA', 'Node.js', 'Express.js', 'PostgreSQL'],
-                    'image' => 'images/friendship-community.jpg',
-                    'repository_url' => 'https://github.com/Fike4628/Online-Friendship-Community',
+                    'title' => 'School Management',
+                    'summary' => 'Manage schools efficiently.',
+                    'description' => 'A full-stack web application for managing a school, with a React interface, a Node.js backend and a MySQL database.',
+                    'technologies' => ['React', 'Node.js', 'MySQL'],
+                    'image' => 'images/school.jpg',
+                    'repository_url' => 'https://github.com/Fike4628/sssms',
+                    'is_featured' => true,
+                ],
+                [
+                    'title' => 'Rental House System',
+                    'summary' => 'Manage rental properties easily.',
+                    'description' => 'A full-stack web application for managing rental properties, with a React interface, a Node.js backend and a MySQL database.',
+                    'technologies' => ['React', 'Node.js', 'MySQL'],
+                    'image' => 'images/rental-house.jpg',
+                    'repository_url' => 'https://github.com/Fike4628/Rental-house-system',
                     'is_featured' => true,
                 ],
             ],
             Experience::class => [
                 ['kind' => ExperienceKind::Education, 'period' => '2023 – Present', 'title' => 'Software Engineering Student', 'organization' => 'Haramaya University'],
                 ['kind' => ExperienceKind::Work, 'period' => '2023 – 2026', 'title' => 'Web Developer', 'organization' => 'Personal Projects', 'description' => 'Building 15+ full-stack projects.'],
-                ['kind' => ExperienceKind::Work, 'period' => '2025 – 2026', 'title' => 'Intern / Junior Developer', 'description' => 'Gaining professional experience.'],
+                ['kind' => ExperienceKind::Work, 'period' => 'Summer 2026', 'title' => 'Software Development Intern (Remote)', 'organization' => 'Sof Omar Technologies', 'description' => "Built and improved features of web applications with a remote team, on both frontend and backend\nDebugged and tested features and collaborated with teammates to deliver the project"],
             ],
             Service::class => [
                 ['title' => 'Full-Stack Web Development', 'icon' => 'code-xml', 'description' => 'Complete web applications: the interface, the server and the database behind it.'],

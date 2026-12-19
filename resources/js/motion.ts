@@ -68,3 +68,25 @@ export function animateCanvas(
 }
 
 export const accentColor = (): string => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+
+/**
+ * Runs once the intro is completely gone: faded out and removed from the page, whether it played to the end or
+ * was skipped. Without an intro it runs at once.
+ */
+export function afterIntroGone(callback: () => void): void {
+    const intro = document.getElementById('fi-intro');
+
+    if (!intro?.parentNode) {
+        callback();
+
+        return;
+    }
+
+    const observer = new MutationObserver(() => {
+        if (!intro.isConnected) {
+            observer.disconnect();
+            callback();
+        }
+    });
+    observer.observe(intro.parentNode, { childList: true });
+}

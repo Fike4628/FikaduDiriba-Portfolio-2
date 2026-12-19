@@ -85,6 +85,9 @@ export function initContactForm(): void {
                 (form.elements.namedItem(entries[0][0]) as HTMLElement | null)?.focus();
             } else if (response.status === 429) {
                 setStatus('Too many messages in a short time. Please wait a minute and try again.', 'error');
+            } else if (response.status === 503 && body.message) {
+                // The mail server did not accept the message. The visitor's text stays in the form.
+                setStatus(body.message, 'error');
             } else if (response.status === 419) {
                 setStatus('This page has been open too long. Copy your message, reload and send it again.', 'error');
             } else {

@@ -1,13 +1,12 @@
 import { gsap } from 'gsap';
-import { Flip } from 'gsap/Flip';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-gsap.registerPlugin(ScrollTrigger, Flip);
+gsap.registerPlugin(ScrollTrigger);
 // Most pages contain only some of the animated elements, so an empty selection is normal.
 gsap.config({ nullTargetWarn: false });
 gsap.defaults({ duration: 0.8, ease: 'power3.out' });
 
-export { Flip, gsap, ScrollTrigger };
+export { gsap, ScrollTrigger };
 
 export const select = <T extends Element = HTMLElement>(selector: string, root: ParentNode = document): T[] => [
     ...root.querySelectorAll<T>(selector),

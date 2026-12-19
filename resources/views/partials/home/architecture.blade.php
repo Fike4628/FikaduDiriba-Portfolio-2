@@ -59,7 +59,7 @@
     <canvas data-globe class="pointer-events-none absolute top-0 left-1/2 h-112 w-full max-w-4xl -translate-x-1/2 opacity-40" aria-hidden="true"></canvas>
 
     <div class="wrap relative flex max-w-360! flex-col gap-8">
-        <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+        <div class="flex w-full max-w-300 flex-wrap items-end justify-between gap-x-8 gap-y-5 self-center">
             <x-section-heading title="How a Full-Stack Request Really Works" subtitle="How Everything Connects" />
             <p class="arch-notice">
                 <svg viewBox="0 0 24 24" class="size-5 flex-none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 7v6M12 16.5v.01" /></svg>

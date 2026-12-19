@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Crypt;
 
 class ContactRequest extends FormRequest
 {
@@ -33,11 +35,28 @@ class ContactRequest extends FormRequest
     }
 
     /**
-     * The "website" field is hidden from people, so only bots fill it in.
+     * Seconds a person needs at least to fill in the form. Bots post at once.
+     */
+    private const MINIMUM_SECONDS = 3;
+
+    /**
+     * The "website" field is hidden from people, so only bots fill it in. The form also carries the time it was shown,
+     * encrypted so it cannot be faked; a message without it, or sent faster than a person can type, is from a bot.
      */
     public function isSpam(): bool
     {
-        return $this->filled('website');
+        return $this->filled('website') || $this->wasSentTooFast();
+    }
+
+    private function wasSentTooFast(): bool
+    {
+        try {
+            $shownAt = (int) Crypt::decryptString($this->string('started')->toString());
+        } catch (DecryptException) {
+            return true;
+        }
+
+        return now()->timestamp - $shownAt < self::MINIMUM_SECONDS;
     }
 
     protected function getRedirectUrl(): string

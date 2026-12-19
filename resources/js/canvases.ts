@@ -32,34 +32,6 @@ function initGlobe(canvas: HTMLCanvasElement): void {
     });
 }
 
-/** Stars drifting slowly upwards at different depths, each twinkling at its own pace. */
-function initStars(canvas: HTMLCanvasElement): void {
-    const stars = Array.from({ length: window.innerWidth < 640 ? 70 : 170 }, () => ({
-        x: Math.random(),
-        y: Math.random(),
-        depth: Math.random() ** 3,
-        phase: Math.random() * Math.PI * 2,
-    }));
-    let color = getComputedStyle(canvas).color;
-    document.addEventListener('themechange', () => (color = getComputedStyle(canvas).color));
-
-    animateCanvas(canvas, (context, width, height, seconds) => {
-        context.fillStyle = color;
-
-        for (const { x, y, depth, phase } of stars) {
-            const speed = 4 + depth * 14;
-            const top = height - ((y * height + seconds * speed) % height);
-            const left = x * width + Math.sin(seconds * 0.2 + phase) * 12;
-            const size = 1 + depth * 2;
-            context.globalAlpha = (0.3 + depth * 0.5) * (0.65 + Math.sin(seconds * 1.5 + phase) * 0.35);
-            context.fillRect(left, top, size, size);
-        }
-
-        context.globalAlpha = 1;
-    });
-}
-
 export function initCanvases(): void {
-    document.querySelectorAll<HTMLCanvasElement>('canvas[data-stars]').forEach(initStars);
     document.querySelectorAll<HTMLCanvasElement>('canvas[data-globe]').forEach(initGlobe);
 }

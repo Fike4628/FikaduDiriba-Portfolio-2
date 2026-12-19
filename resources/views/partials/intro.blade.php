@@ -76,17 +76,19 @@
     left = true;
     clearTimeout(timer);
     intro.style.pointerEvents = 'none';
-    intro.style.backgroundColor = 'transparent';
     intro.classList.add('fi-go');
     page.classList.remove('fi-lock');
     removeEventListener('keydown', onKey);
     dispatchEvent(new Event('intro:done'));
     /* a link such as /#contact from another page still lands on its section */
     if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
-    setTimeout(() => intro.remove(), calm ? 0 : 750);
+    setTimeout(() => intro.remove(), calm ? 0 : 780);
   };
   const onKey = (e) => { if (e.key === 'Escape') leave(); };
-  const timer = setTimeout(leave, calm ? 2000 : 8100);
+  /* play the whole intro faster: 1 is the old speed */
+  const speed = 1.8;
+  if (!calm) intro.getAnimations({ subtree: true }).forEach((a) => { a.playbackRate = speed; });
+  const timer = setTimeout(leave, calm ? 2000 : 8100 / speed);
   addEventListener('keydown', onKey);
   intro.querySelector('.fi-skip').addEventListener('click', leave);
 })();

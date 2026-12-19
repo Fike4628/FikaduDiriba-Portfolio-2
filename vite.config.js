@@ -9,19 +9,15 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.ts'],
             refresh: true,
             fonts: [
-                bunny('Roboto', {
-                    weights: [400, 500, 700],
-                }),
                 // The intro's display face. It is not preloaded: only the homepage uses it.
                 bunny('Anton', {
                     weights: [400],
                     preload: false,
                 }),
-                // Only the resume sheet, the intro and the hero use Inter, so other pages never download it.
+                // The one typeface for every page: headings, text and buttons.
                 bunny('Inter', {
                     weights: [400, 500, 600, 700, 800],
                     styles: ['normal', 'italic'],
-                    preload: false,
                 }),
             ],
         }),

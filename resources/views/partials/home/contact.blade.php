@@ -29,6 +29,7 @@
         <div class="panel relative overflow-hidden p-5 sm:p-7" data-contact data-reveal>
             <form action="{{ route('contact.store') }}" method="POST" class="flex flex-col gap-5" data-contact-form @if (session('contact_status')) hidden @endif>
                 @csrf
+                <input type="hidden" name="started" value="{{ Crypt::encryptString((string) now()->timestamp) }}">
                 <x-floating-field name="name" label="Your Name" required maxlength="100" autocomplete="name" />
                 <x-floating-field name="email" label="Your Email" type="email" required maxlength="255" autocomplete="email" />
                 <x-floating-field name="message" label="Your Message" type="textarea" rows="5" required minlength="10" maxlength="5000" />
