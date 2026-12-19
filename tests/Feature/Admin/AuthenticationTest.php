@@ -62,4 +62,24 @@ class AuthenticationTest extends TestCase
 
         $this->assertTrue(Hash::check('a-long-password', User::query()->where('email', 'owner@example.com')->value('password')));
     }
+
+    public function test_command_reads_the_password_from_the_environment_when_nothing_can_be_typed(): void
+    {
+        putenv('PORTFOLIO_ADMIN_PASSWORD=a-long-password');
+
+        try {
+            $this->artisan('portfolio:admin', ['email' => 'owner@example.com', '--no-interaction' => true])->assertSuccessful();
+        } finally {
+            putenv('PORTFOLIO_ADMIN_PASSWORD');
+        }
+
+        $this->assertTrue(Hash::check('a-long-password', User::query()->where('email', 'owner@example.com')->value('password')));
+    }
+
+    public function test_command_refuses_a_short_password_when_nothing_can_be_typed(): void
+    {
+        $this->artisan('portfolio:admin', ['email' => 'owner@example.com', '--no-interaction' => true])->assertFailed();
+
+        $this->assertDatabaseMissing('users', ['email' => 'owner@example.com']);
+    }
 }

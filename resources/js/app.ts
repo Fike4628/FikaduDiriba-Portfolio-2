@@ -1,12 +1,12 @@
 import { initArchitecture } from './architecture';
+import { initSignature } from './broken-name';
 import { initCanvases } from './canvases';
 import { initContactForm } from './contact';
 import { initNavigation, initOffscreenPause, initSkillFilter, initTheme } from './interface';
-import { initIntro } from './intro';
 import { prefersReducedMotion } from './motion';
+import { initRoadHero } from './road-hero';
 import { initTerminal } from './terminal';
 
-initIntro();
 initTheme();
 initNavigation();
 initSkillFilter();
@@ -15,6 +15,8 @@ initContactForm();
 initArchitecture();
 initTerminal();
 initCanvases();
+initRoadHero();
+initSignature();
 
 if (document.querySelector('#site') && !prefersReducedMotion()) {
     import('./animations').then(({ initAnimations }) => initAnimations());

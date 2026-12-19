@@ -1,10 +1,10 @@
-@props(['title' => null, 'description' => null, 'intro' => null])
+@props(['title' => null, 'description' => null, 'intro' => null, 'signature' => null])
 @php
     $sections = ['Home' => 'home', 'About' => 'about', 'Skills' => 'skills', 'Projects' => 'projects', 'Experience' => 'experience', 'Services' => 'services'];
     $homeUrl = request()->routeIs('home') ? '' : route('home');
 @endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="dark" @if ($intro) data-has-intro @endif>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="dark">
 <head>
     <x-layouts.head
         :title="$title ? $title.' | '.$profile->name : $profile->name.' | '.$profile->title"
@@ -50,6 +50,8 @@
             {{ $slot }}
         </main>
 
+        {{ $signature }}
+
         <footer class="no-print border-t border-line bg-panel">
             <div class="wrap flex flex-col gap-8 py-10" data-footer>
                 <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
@@ -71,7 +73,7 @@
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-4 text-sm text-muted">
                     <p>© {{ now()->year }} {{ $profile->name }}. All rights reserved.</p>
-                    <a href="{{ route('home', ['intro' => 1]) }}" class="needs-js footer-link">Replay intro</a>
+                    <a href="{{ route('home') }}" class="needs-js footer-link">Replay intro</a>
                 </div>
             </div>
         </footer>

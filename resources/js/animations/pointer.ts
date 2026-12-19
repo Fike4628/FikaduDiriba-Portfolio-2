@@ -52,34 +52,10 @@ function initTilt(): void {
     }
 }
 
-/** Shifts layers by up to data-depth pixels against the pointer, giving the hero depth. */
-function initDepth(): void {
-    const hero = document.querySelector<HTMLElement>('#home');
-
-    if (!hero) {
-        return;
-    }
-
-    const layers = select('[data-depth]', hero).map((layer) => ({
-        amount: Number(layer.dataset.depth),
-        moveX: gsap.quickTo(layer, 'x', { duration: 1, ease: 'power3.out' }),
-        moveY: gsap.quickTo(layer, 'y', { duration: 1, ease: 'power3.out' }),
-    }));
-
-    hero.addEventListener('pointermove', (event) => {
-        for (const { amount, moveX, moveY } of layers) {
-            moveX((0.5 - event.clientX / window.innerWidth) * amount * 2);
-            moveY((0.5 - event.clientY / window.innerHeight) * amount * 2);
-        }
-    });
-    hero.addEventListener('pointerleave', () => layers.forEach(({ moveX, moveY }) => [moveX(0), moveY(0)]));
-}
-
 /** Pointer effects are for a real mouse only: touch devices never run any of this. */
 export function initPointerEffects(): void {
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         initSpotlights();
         initTilt();
-        initDepth();
     }
 }

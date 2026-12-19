@@ -29,9 +29,9 @@ class PublicPagesTest extends TestCase
         $this->seed(PortfolioSeeder::class);
 
         $this->get(route('home'))->assertOk()->assertSeeInOrder([
-            'id="intro"', 'id="home"', 'Turning Ideas Into Real Solutions.', '15+', 'id="about"', 'id="skills"', 'Laravel (PHP)',
+            'id="fi-intro"', 'FRONTEND', 'BACKEND', 'Skip intro', 'id="home"', 'Turning Ideas Into<br>Real Solutions.', '15+', 'Follow a car', 'Authentication', 'id="about"', 'id="skills"', 'Laravel (PHP)',
             'id="projects"', 'Rental House System', 'id="architecture"', 'no live server connection', 'REST API + authorization', 'id="experience"', 'Haramaya University',
-            'id="services"', 'id="resume"', 'id="contact"',
+            'id="services"', 'id="resume"', 'id="contact"', 'id="signature"',
         ], false);
     }
 

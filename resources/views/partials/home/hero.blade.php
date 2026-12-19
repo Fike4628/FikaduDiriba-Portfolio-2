@@ -1,43 +1,47 @@
-<section id="home" data-nav-section aria-labelledby="hero-title" class="relative isolate overflow-hidden pt-6 pb-16 lg:pt-10">
-    <div class="wrap relative grid items-center gap-x-10 gap-y-8 lg:grid-cols-[1.1fr_1fr]">
-        <div class="flex flex-col items-start gap-5 lg:pb-14">
-            <h1 id="hero-title" class="font-bold tracking-tight">
-                <span class="hero-line text-3xl sm:text-4xl"><span>Hello, I'm</span></span>
-                <span class="hero-line text-5xl leading-tight sm:text-6xl" style="--delay: .12s"><span>{{ $profile->name }}<span class="text-accent">.</span></span></span>
-            </h1>
-            <p class="hero-rise flex flex-wrap items-center gap-x-3 text-lg" style="--delay: .35s">
-                <span class="text-accent">{{ $profile->title }}</span>
-                @if ($profile->affiliation)
-                    <span class="h-4 w-px bg-muted max-sm:hidden" aria-hidden="true"></span>
-                    <span>{{ $profile->affiliation }}</span>
-                @endif
-            </p>
-            <p class="hero-wipe text-gradient max-w-md text-4xl leading-tight font-bold text-balance sm:text-5xl" style="--delay: .45s">{{ $profile->tagline }}</p>
-            <p class="hero-rise max-w-lg text-lg text-muted" style="--delay: .75s">{{ $profile->intro }}</p>
-            <div class="hero-rise flex flex-wrap gap-4 pt-2" style="--delay: .9s">
-                <a href="#projects" class="button button-solid">View My Projects <x-icon name="arrow-right" class="icon-nudge" /></a>
-                <a href="{{ route('cv') }}" class="button button-outline">Download CV <x-icon name="download" /></a>
-            </div>
-        </div>
-
-        @if ($profile->heroImageUrl())
-            <div class="hero-portrait-in relative mx-auto w-full max-w-136 lg:self-end">
-                <span class="hero-glow absolute inset-[6%] rounded-full" aria-hidden="true"></span>
-                <span class="hero-spark absolute top-[12%] left-[6%]" aria-hidden="true"></span>
-                <span class="hero-spark absolute top-[30%] right-[3%]" style="--delay: 1.6s" aria-hidden="true"></span>
-                <div class="relative" data-depth="10">
-                    <img src="{{ $profile->heroImageUrl() }}" alt="Portrait of {{ $profile->name }}" width="835" height="838" fetchpriority="high" class="hero-portrait hero-float relative aspect-square w-full object-cover">
+@php
+    /** The design breaks the tagline after "Into"; an edited tagline without that word simply wraps. */
+    $tagline = str(e($profile->tagline))->replaceFirst(' Into ', ' Into<br>');
+    $cars = [[0, '#2DD4BF', 'Front end'], [1, '#F2716B', 'Back end'], [3, '#7FA6F5', 'Database'], [4, '#FFD56B', 'API'], [5, '#C9A2F2', 'Authentication'], [6, '#A6DB7A', 'Testing'], [2, '#FF9F5A', 'Deployment']];
+@endphp
+<section class="rh" id="home" data-nav-section aria-labelledby="hero-title">
+    <div class="rh-scene">
+        <canvas data-rh-canvas role="img" aria-label="A highway interchange at night seen from above. Cars named Front end, Back end, Database, API, Authentication, Testing and Deployment drive through it."></canvas>
+        <div class="rh-shade"></div>
+    </div>
+    <div class="rh-say">
+        <div class="rh-hi rh-in" style="--d: .1s">
+            @if ($profile->heroImageUrl())
+                <div class="rh-photo">
+                    <img src="{{ $profile->heroImageUrl() }}" alt="{{ $profile->name }}" width="84" height="84" fetchpriority="high">
                 </div>
+            @endif
+            <p>Hello, I'm</p>
+        </div>
+        <h1 id="hero-title" class="rh-in" style="--d: .25s">{{ $profile->name }}.</h1>
+        <p class="rh-role rh-in" style="--d: .4s">{{ $profile->title }}@if ($profile->affiliation)<span>|</span>{{ $profile->affiliation }}@endif</p>
+        <p class="rh-tag rh-in" style="--d: .55s">{!! $tagline !!}</p>
+        <p class="rh-text rh-in" style="--d: .7s">{{ $profile->intro }}</p>
+        <div class="rh-cta rh-in" style="--d: .85s">
+            <a href="#projects">View My Projects <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+            <a href="{{ route('cv') }}">Download CV <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"></path></svg></a>
+        </div>
+    </div>
+    <div class="rh-foot rh-in" style="--d: 1.1s">
+        @if ($stats->isNotEmpty())
+            <div class="rh-stats">
+                @foreach ($stats as $stat)
+                    <div><b>{{ $stat->value }}</b><span>{{ $stat->label }}</span></div>
+                @endforeach
             </div>
         @endif
-    </div>
-
-    @if ($stats->isNotEmpty())
-        <div class="wrap relative lg:-mt-6">
-            <x-stats :$stats class="hero-rise" style="--delay: 1s" />
+        <div class="needs-js">
+            <p class="rh-hint">Pick a car and follow it</p>
+            <div class="rh-cars" role="group" aria-label="Follow a car">
+                @foreach ($cars as [$index, $color, $name])
+                    <button type="button" aria-pressed="false" data-rh-car="{{ $index }}"><i style="background-color: {{ $color }}"></i>{{ $name }}</button>
+                @endforeach
+                <button type="button" data-rh-pause aria-label="Pause the traffic"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"></path></svg></button>
+            </div>
         </div>
-    @endif
-
-    {{-- Last in the markup: it hangs from the bottom edge, which is only final once the content above has loaded. --}}
-    <canvas data-wave data-depth="18" class="-z-10 pointer-events-none absolute inset-x-0 -bottom-5 h-3/5 w-full scale-x-105 opacity-50 light:opacity-35" aria-hidden="true"></canvas>
+    </div>
 </section>

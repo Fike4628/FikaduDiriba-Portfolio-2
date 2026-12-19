@@ -359,111 +359,423 @@ html:not(.js) .needs-js {
 
 /* ---------- Intro ---------- */
 
-#intro {
-    display: none;
-}
-
-.show-intro #intro {
-    display: grid;
-}
-
-.show-intro body {
-    overflow: hidden;
-}
-
-#intro.is-leaving {
-    opacity: 0;
-    transform: scale(1.04);
-    transition:
-        opacity 0.45s ease,
-        transform 0.45s ease;
-    pointer-events: none;
-}
-
-.intro-letter {
-    display: inline-block;
-    animation: letter-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    animation-delay: calc(0.15s + var(--i) * 55ms);
-}
-
-.intro-rise {
-    animation: rise 0.55s ease-out both;
-    animation-delay: var(--delay, 0s);
-}
-
-.intro-progress {
-    transform-origin: left;
-    animation: fill 1.7s 0.3s cubic-bezier(0.3, 0, 0.2, 1) both;
-}
+/*
+ * Plays on every visit: two cars crash, the name is hammered in letter by
+ * letter, the job title is stamped on a plate, then the intro removes itself
+ * (resources/views/partials/intro.blade.php). Values are kept exactly as designed.
+ */
+.fi,.fi *{box-sizing:border-box}
+.fi{position:fixed;inset:0;z-index:99999;overflow:hidden;container-type:size;background-color:#141413;color:#FAF9F5;font-family:Inter,system-ui,sans-serif}
+.fi-stage,.fi-shake,.fi-flash,.fi-lamps{position:absolute;inset:0}
+.fi-world{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.fi-title{position:absolute;left:0;right:0;top:8cqh;height:58cqh;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.4cqh;text-align:center;font-weight:400}
+.fi-cam{transform-origin:720px 800px;animation:fi-cam 4.4s both}
+@keyframes fi-cam{0%{transform:none;animation-timing-function:ease-in}32%{transform:translateY(-100px) scale(1.25);animation-timing-function:ease-out}45.500%{transform:translateY(-190px) scale(1.7);animation-timing-function:ease-out}56%{transform:translateY(-170px) scale(1.55);animation-timing-function:cubic-bezier(.5,0,.15,1)}100%{transform:none}}
+.fi-shake{animation:fi-shake .75s 2s linear}
+@keyframes fi-shake{0%{transform:translate(0,0)}10%{transform:translate(-26px,14px) rotate(-1.200deg)}22%{transform:translate(22px,-16px) rotate(1deg)}36%{transform:translate(-15px,-9px) rotate(-.6deg)}52%{transform:translate(10px,8px) rotate(.4deg)}70%{transform:translate(-5px,3px)}100%{transform:none}}
+.fi-car-a,.fi-car-b{transform-origin:352px 0;transform:translateX(var(--rest,0px))}
+.fi-car-a{animation:fi-carA 3.4s both}.fi-car-b{animation:fi-carB 3.4s both}
+@keyframes fi-carA{0%{transform:translateX(-1150px);animation-timing-function:cubic-bezier(.4,.2,.8,.8)}41%{transform:translateX(130px);animation-timing-function:linear}58.800%{transform:translateX(230px);animation-timing-function:ease-out}61%{transform:translateX(258px)}69%{transform:translate(205px,-10px) rotate(10deg);animation-timing-function:ease-in}77%{transform:translateX(120px);animation-timing-function:ease-out}100%{transform:translateX(var(--rest,0px))}}
+@keyframes fi-carB{0%{transform:translateX(-1150px);animation-timing-function:cubic-bezier(.4,.2,.8,.8)}41%{transform:translateX(130px);animation-timing-function:linear}58.800%{transform:translateX(230px);animation-timing-function:ease-out}61%{transform:translateX(258px)}67%{transform:translate(190px,-6px) rotate(5deg);animation-timing-function:ease-in}73%{transform:translateX(130px);animation-timing-function:ease-out}100%{transform:translateX(var(--rest,0px))}}
+.fi-wheel{animation:fi-wheel 2s cubic-bezier(.3,.3,.6,1) both}
+@keyframes fi-wheel{from{transform:rotate(-2200deg)}to{transform:none}}
+.fi-intact{opacity:0;animation:fi-hide 2s step-end backwards}
+.fi-crum{animation:fi-show 2s step-end backwards}
+@keyframes fi-hide{from{opacity:1}to{opacity:0}}
+@keyframes fi-show{from{opacity:0}to{opacity:1}}
+.fi-speed{opacity:0;animation:fi-speed 2s both}
+@keyframes fi-speed{0%,60%{opacity:.7}85%,100%{opacity:0}}
+.fi-beam{opacity:.28;animation:fi-beam 3.6s both}
+@keyframes fi-beam{0%,55%{opacity:.85}56%{opacity:0}72%{opacity:.35}82%{opacity:.08}100%{opacity:.28}}
+.fi-flash{opacity:0;animation:fi-flash .7s 2s ease-out}
+@keyframes fi-flash{0%{opacity:.92}100%{opacity:0}}
+.fi-wave{opacity:0;animation:fi-wave 1.1s var(--d) cubic-bezier(.1,.7,.3,1)}
+@keyframes fi-wave{0%{opacity:1;transform:scale(.1)}100%{opacity:0;transform:scale(12)}}
+.fi-core{opacity:0;animation:fi-core .9s 2s ease-out}
+@keyframes fi-core{0%{opacity:1;transform:scale(.3)}25%{opacity:1;transform:scale(1.500)}100%{opacity:0;transform:scale(2.200)}}
+.fi-spark{opacity:0;animation:fi-spark var(--t) 2s cubic-bezier(.1,.7,.3,1)}
+@keyframes fi-spark{0%{opacity:1;transform:translateX(10px)}60%{opacity:1}100%{opacity:0;transform:translateX(var(--x)) scaleX(.2)}}
+.fi-deb{transform:translate(var(--x),var(--y)) rotate(var(--r));animation:fi-deb var(--t) 2s backwards}
+@keyframes fi-deb{0%{opacity:0;transform:none;animation-timing-function:cubic-bezier(.1,.6,.5,1)}1%{opacity:1}42%{transform:translate(calc(var(--x)*.55),var(--h)) rotate(calc(var(--r)*.5));animation-timing-function:cubic-bezier(.5,0,.9,.6)}84%{transform:translate(calc(var(--x)*.93),var(--y)) rotate(calc(var(--r)*.9));animation-timing-function:ease-out}}
+.fi-cloud{opacity:0;animation:fi-cloud var(--t) 2s ease-out}
+@keyframes fi-cloud{0%{opacity:0;transform:scale(.3)}12%{opacity:.8}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(var(--s))}}
+.fi-puff{opacity:0;transform-box:fill-box;transform-origin:center;animation:fi-puff 3.300s var(--d) ease-out infinite}
+@keyframes fi-puff{0%{opacity:0;transform:scale(.4)}25%{opacity:.5}100%{opacity:0;transform:translate(-24px,-130px) scale(2)}}
+.fi-skid{stroke-dasharray:300;animation:fi-skid 1.3s 2.1s ease-out backwards}
+@keyframes fi-skid{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+/* name: each letter lands white-hot, throws sparks, then cools to steel */
+.fi-name{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .26em;font-family:Anton,Impact,"Arial Narrow Bold",sans-serif;font-size:min(14.2cqw,33cqh);line-height:1.12;letter-spacing:.012em;color:#FAF9F5;animation:fi-ham .14s 2.84s 13 linear}
+.fi-w{display:inline-flex}
+.fi-l{position:relative;display:inline-block;animation:fi-hit .3s var(--d) cubic-bezier(.5,0,.9,.4) both,fi-cool 1.5s calc(var(--d) + .26s) ease-out backwards}
+@keyframes fi-hit{0%{opacity:0;transform:translateY(-.5em) scale(2.1)}35%{opacity:1}82%{transform:scale(.93,.88)}100%{opacity:1;transform:none}}
+@keyframes fi-cool{0%{color:#FFF6DC;text-shadow:0 0 .08em #FFC46B,0 0 .3em #FF8A3C}35%{color:#FFC46B;text-shadow:0 0 .05em #FF8A3C,0 0 .22em #D9483F}100%{color:#FAF9F5;text-shadow:0 0 0 rgba(217,72,63,0),0 0 0 rgba(217,72,63,0)}}
+@keyframes fi-ham{0%,100%{transform:none}30%{transform:translateY(.022em)}60%{transform:translateY(-.01em)}}
+.fi-l i{position:absolute;left:50%;bottom:.16em;width:.035em;height:.035em;border-radius:50%;opacity:0;background-color:#FFF6DC;box-shadow:-.5em -.22em #FFC46B,.46em -.3em #FFC46B,-.28em -.5em #FFF6DC,.24em -.56em #FF8A3C,-.62em .02em #FF8A3C,.64em -.04em #FFF6DC,-.08em -.68em #FFC46B;animation:fi-burst .55s calc(var(--d) + .26s) cubic-bezier(.1,.8,.3,1)}
+@keyframes fi-burst{0%{opacity:1;transform:scale(.15)}60%{opacity:1}100%{opacity:0;transform:scale(1.35) translateY(.2em)}}
+/* job title: stamped into a number plate */
+.fi-plate{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .42em;padding:.2em .95em .22em;border-radius:.2em;border:.055em solid #141413;outline:.07em solid #FAF9F5;background-color:#FAF9F5;color:#141413;font-family:Anton,Impact,"Arial Narrow Bold",sans-serif;font-size:min(5cqw,10.5cqh);line-height:1.3;letter-spacing:.07em;box-shadow:0 .25em .8em rgba(0,0,0,.6);animation:fi-drop .6s 4.52s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes fi-drop{from{opacity:0;transform:translateY(-1.6em) rotate(-5deg)}to{opacity:1;transform:none}}
+.fi-plate::before,.fi-plate::after{content:"";position:absolute;top:50%;width:.2em;height:.2em;margin-top:-.1em;border-radius:50%;background-color:#8A8880;box-shadow:inset 0 0 0 .04em #5A5A55}
+.fi-plate::before{left:.32em}.fi-plate::after{right:.32em}
+.fi-p{display:inline-block;animation:fi-stamp .2s var(--d) cubic-bezier(.3,0,.3,1) both}
+@keyframes fi-stamp{0%{opacity:0;color:#0F9C8D;transform:scale(1.9)}70%{opacity:1;color:#0F9C8D;transform:scale(.9)}100%{opacity:1;color:#141413;transform:none}}
+.fi-bar{position:absolute;left:0;right:0;height:10cqh;background-color:#000;transform:scaleY(0);animation:fi-bar 3s both}
+.fi-bar-t{top:0;transform-origin:50% 0}.fi-bar-b{bottom:0;transform-origin:50% 100%}
+@keyframes fi-bar{0%{transform:scaleY(0)}16%,82%{transform:none}100%{transform:scaleY(0)}}
+.fi-skip{position:absolute;top:24px;right:24px;display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #5A5A55;background-color:#141413;color:#FAF9F5;font:500 14px/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.fi-skip:hover{border-color:#FAF9F5;color:#FAF9F5}
+.fi-skip:focus-visible{outline:2px solid #2DD4BF;outline-offset:3px}
+/* leaving: drive through the middle of the picture into the portfolio */
+.fi-go .fi-stage{animation:fi-through .75s cubic-bezier(.6,0,.9,.5) forwards}
+@keyframes fi-through{to{opacity:0;transform:scale(2.6)}}
+@container (min-aspect-ratio: 19/10){.fi-title{top:5cqh;height:53cqh;gap:2.6cqh}.fi-name{font-size:min(14.2cqw,26cqh)}.fi-plate{font-size:min(5cqw,8.4cqh)}}
+@container (max-aspect-ratio: 4/5){.fi-world{left:-50%;width:200%;height:88%}.fi-car-a,.fi-car-b{--rest:130px}.fi-title{top:10cqh;height:46cqh}.fi-name{flex-direction:column;align-items:center;font-size:min(27cqw,19cqh);line-height:1.08}.fi-plate{font-size:min(7cqw,6cqh);padding-inline:1em}}
+@media (prefers-reduced-motion:reduce){.fi *,.fi *::before,.fi *::after{animation:none !important}}
+html.fi-lock,html.fi-lock body{overflow:hidden}
+/* Without JavaScript nothing could remove the intro, so it is not shown at all. */
+html:not(.js) .fi{display:none}
 
 /* ---------- Hero ---------- */
 
-.hero-portrait {
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent),
-        linear-gradient(180deg, transparent, #000 10%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent),
-        linear-gradient(180deg, transparent, #000 10%);
-    mask-composite: intersect;
+/*
+ * A night highway interchange seen from above, drawn on one canvas by
+ * resources/js/road-hero.ts. Every class starts with "rh". In the light theme
+ * it becomes the same interchange by day (the canvas swaps its palette too).
+ */
+.rh,
+.rh * {
+    box-sizing: border-box;
 }
 
-[data-theme='light'] .hero-portrait {
-    -webkit-mask-image: none;
-    mask-image: none;
-    border-radius: 1.5rem;
-}
-
-.hero-rise {
-    animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    animation-delay: var(--delay, 0s);
-}
-
-/* Each line slides up from behind its own edge. The padding keeps descenders inside the mask. */
-.hero-line {
-    display: block;
+.rh {
+    --rh-bg: #080b11;
+    --rh-fade: #141413;
+    --rh-ink: #faf9f5;
+    --rh-soft: #c9c7be;
+    --rh-divider: #8fa3ad;
+    --rh-accent: #2dd4bf;
+    --rh-accent-hover: #5eead4;
+    --rh-on-accent: #141413;
+    --rh-surface: #0c1319;
+    --rh-chip: #10171e;
+    --rh-chip-line: #46525c;
+    --rh-photo: #101a20;
+    --rh-glow: rgba(45, 212, 191, 0.35);
+    position: relative;
     overflow: hidden;
-    padding-bottom: 0.12em;
-    margin-bottom: -0.12em;
+    min-height: 790px;
+    padding: 48px 24px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    background-color: var(--rh-bg);
+    color: var(--rh-ink);
+    color-scheme: dark;
+    font-family: Inter, system-ui, sans-serif;
+    line-height: 1.5;
 }
 
-.hero-line > span {
+.rh p,
+.rh h1 {
+    margin: 0;
+}
+
+.rh-scene {
+    position: absolute;
+    inset: 0;
+}
+
+.rh-scene canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     display: block;
-    animation: line-up 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: var(--delay, 0s);
 }
 
-.hero-wipe {
-    animation: wipe 1s cubic-bezier(0.65, 0, 0.35, 1) both;
-    animation-delay: var(--delay, 0s);
+.rh-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(0deg, var(--rh-fade) 0, color-mix(in srgb, var(--rh-fade) 88%, transparent) 15%, transparent 34%),
+        linear-gradient(90deg, color-mix(in srgb, var(--rh-bg) 96%, transparent) 0, color-mix(in srgb, var(--rh-bg) 90%, transparent) calc(50% - 190px), transparent calc(50% + 40px));
 }
 
-.hero-portrait-in {
-    animation: settle 1.3s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+.rh-say,
+.rh-foot {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
-.hero-float {
-    animation: float 7s 1.4s ease-in-out infinite alternate;
+.rh-say {
+    gap: 16px;
+    pointer-events: none;
 }
 
-.hero-spark {
-    width: 0.375rem;
-    height: 0.375rem;
-    border-radius: 999px;
-    background: var(--accent);
-    box-shadow: 0 0 1rem 0.25rem color-mix(in oklab, var(--accent) 60%, transparent);
-    animation: glow 3s var(--delay, 0s) ease-in-out infinite alternate;
+.rh-say a,
+.rh-photo {
+    pointer-events: auto;
+}
+
+.rh-hi {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.rh-photo {
+    position: relative;
+    flex: none;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--rh-accent);
+    background-color: var(--rh-photo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--rh-soft);
+    box-shadow: 0 0 34px var(--rh-glow);
+}
+
+.rh-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 12%;
+}
+
+.rh h1 {
+    font-size: clamp(42px, 5vw, 70px);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
+    color: var(--rh-ink);
+}
+
+.rh-role {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--rh-ink);
+}
+
+.rh-role span {
+    color: var(--rh-divider);
+    padding: 0 8px;
+}
+
+.rh-tag {
+    font-size: clamp(28px, 3.1vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    color: var(--rh-accent);
+}
+
+.rh-text {
+    max-width: 460px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--rh-soft);
+}
+
+.rh-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.rh-cta a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 24px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--rh-accent);
+}
+
+.rh-cta a:first-child {
+    background-color: var(--rh-accent);
+    color: var(--rh-on-accent);
+}
+
+.rh-cta a:first-child:hover {
+    background-color: var(--rh-accent-hover);
+}
+
+.rh-cta a:last-child {
+    background-color: var(--rh-surface);
+    color: var(--rh-ink);
+}
+
+.rh-cta a:last-child:hover {
+    color: var(--rh-accent-hover);
+}
+
+.rh-foot {
+    gap: 18px;
+}
+
+.rh-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 36px;
+}
+
+.rh-stats b {
+    display: block;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--rh-accent);
+}
+
+.rh-stats span {
+    font-size: 14px;
+    color: var(--rh-soft);
+}
+
+.rh-cars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.rh-hint {
+    font-size: 14px;
+    color: var(--rh-soft);
+}
+
+.rh button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 13px;
+    border-radius: 99px;
+    border: 1px solid var(--rh-chip-line);
+    background-color: var(--rh-chip);
+    color: var(--rh-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.rh button i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.rh button:hover {
+    border-color: var(--rh-ink);
+}
+
+.rh button[aria-pressed='true'] {
+    background-color: var(--rh-ink);
+    color: var(--rh-bg);
+}
+
+.rh a:focus-visible,
+.rh button:focus-visible {
+    outline: 2px solid var(--rh-accent);
+    outline-offset: 3px;
+}
+
+[data-theme='light'] .rh {
+    --rh-bg: #e9e3d6;
+    --rh-fade: var(--page);
+    --rh-ink: #15211f;
+    --rh-soft: #4b5a56;
+    --rh-divider: #7a8a86;
+    --rh-accent: #0f766e;
+    --rh-accent-hover: #115e59;
+    --rh-on-accent: #f5f0e6;
+    --rh-surface: #fcf9f2;
+    --rh-chip: #fcf9f2;
+    --rh-chip-line: #cfc7b6;
+    --rh-photo: #e0d8c8;
+    --rh-glow: rgba(15, 118, 110, 0.25);
+    color-scheme: light;
+}
+
+.rh-in {
+    animation: rh-in 0.8s var(--d, 0s) cubic-bezier(0.16, 0.9, 0.2, 1) both;
 }
 
 /* Held back until the intro leaves, so the entrance is actually seen. */
-.show-intro :is(.hero-rise, .hero-line > span, .hero-wipe, .hero-portrait-in) {
-    animation: none;
+.fi-lock .rh-in {
+    animation-play-state: paused;
 }
 
-/* Sits behind the portrait, whose soft edges let the pulse show through. */
-.hero-glow {
-    background: radial-gradient(closest-side, color-mix(in oklab, var(--accent) 45%, transparent), transparent);
-    scale: 1.25;
-    animation: glow 5s ease-in-out infinite alternate;
+@keyframes rh-in {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (max-width: 1240px) {
+    .rh {
+        min-height: 0;
+        padding-top: 0;
+        background-color: var(--rh-fade);
+    }
+
+    .rh-scene {
+        position: relative;
+        inset: auto;
+        margin: 0 -24px;
+        height: 560px;
+        flex: none;
+    }
+
+    .rh-shade {
+        background: linear-gradient(0deg, var(--rh-fade) 0, transparent 22%);
+    }
+}
+
+@media (max-width: 620px) {
+    .rh-scene {
+        height: 400px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rh-in {
+        animation: none;
+    }
 }
 
 /* ---------- Skills ---------- */
@@ -1556,6 +1868,85 @@ form[hidden] + .contact-success {
     animation: draw 0.35s 0.6s ease-out backwards;
 }
 
+/* ---------- Signature ---------- */
+
+/*
+ * Above the footer on the homepage: the name is built from stone pieces when
+ * scrolling down and shatters when scrolling up (resources/js/broken-name.ts).
+ * Every class starts with "sg"; the colours are fixed, so it stays dark in both themes.
+ */
+.sg {
+    position: relative;
+    overflow: hidden;
+    height: 900px;
+    background-color: #141413;
+    font-family: Inter, system-ui, sans-serif;
+}
+
+.sg canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.sg-say {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 52px;
+    margin: 0;
+    text-align: center;
+    font-size: 17px;
+    line-height: 1.4;
+    color: #a7f5e9;
+    opacity: var(--say, 0);
+}
+
+.sg-say b {
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.sg-pause {
+    position: absolute;
+    right: 20px;
+    bottom: 48px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #3f6b67;
+    background-color: #141c1c;
+    color: #a7f5e9;
+    cursor: pointer;
+}
+
+.sg-pause:hover {
+    border-color: #a7f5e9;
+}
+
+.sg-pause:focus-visible {
+    outline: 2px solid #a7f5e9;
+    outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+    .sg {
+        height: 760px;
+    }
+
+    .sg-say {
+        left: 20px;
+        right: 76px;
+        text-align: left;
+        font-size: 15px;
+    }
+}
+
 /* ---------- Footer ---------- */
 
 .footer-link {
@@ -1847,12 +2238,6 @@ a.social-link:focus-visible {
     }
 }
 
-@keyframes float {
-    to {
-        transform: translateY(-10px);
-    }
-}
-
 @keyframes drop {
     45% {
         transform: translateY(5px);
@@ -1918,12 +2303,6 @@ a.social-link:focus-visible {
     }
 }
 
-@keyframes glow {
-    from {
-        opacity: 0.25;
-    }
-}
-
 @keyframes drift {
     25% {
         transform: translate(4px, -7px) rotate(3deg);
@@ -1971,14 +2350,6 @@ a.social-link:focus-visible {
 @keyframes fill {
     from {
         transform: scaleX(0);
-    }
-}
-
-@keyframes letter-in {
-    from {
-        opacity: 0;
-        transform: translateY(0.5em) rotate(6deg);
-        filter: blur(6px);
     }
 }
 

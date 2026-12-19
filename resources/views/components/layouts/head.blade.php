@@ -12,18 +12,14 @@
     <meta property="og:url" content="{{ url()->current() }}">
 @endif
 <script>
-    // Runs before first paint so neither the theme nor the intro flashes.
+    // Runs before first paint so the theme does not flash.
     (function (root) {
         root.classList.add('js');
         var stored = {};
         try {
-            stored = { theme: localStorage.getItem('theme'), seen: localStorage.getItem('intro-seen') };
+            stored = { theme: localStorage.getItem('theme') };
         } catch (error) {}
         if (stored.theme === 'light' || stored.theme === 'dark') root.dataset.theme = stored.theme;
-        var wanted = new URLSearchParams(location.search).get('intro');
-        if (root.hasAttribute('data-has-intro') && (wanted === '1' || (wanted === null && !stored.seen && !location.hash))) {
-            root.classList.add('show-intro');
-        }
     })(document.documentElement);
 </script>
 @fonts

@@ -33,10 +33,10 @@ export function playOnEnter(animation: gsap.core.Animation, trigger: Element, st
     ScrollTrigger.create({ trigger, start: 'top bottom', onLeaveBack: () => animation.pause(0) });
 }
 
-/** Runs now, or once the intro has been dismissed if it is covering the page. */
+/** Runs now, or once the intro has finished (its intro:done event) if it is covering the page. */
 export function afterIntro(callback: () => void): void {
-    if (document.documentElement.classList.contains('show-intro')) {
-        document.addEventListener('introend', callback, { once: true });
+    if (document.documentElement.classList.contains('fi-lock')) {
+        window.addEventListener('intro:done', callback, { once: true });
     } else {
         callback();
     }

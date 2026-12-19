@@ -12,9 +12,14 @@ export default defineConfig({
                 bunny('Roboto', {
                     weights: [400, 500, 700],
                 }),
-                // Only the resume sheet uses Inter, so other pages never download it.
+                // The intro's display face. It is not preloaded: only the homepage uses it.
+                bunny('Anton', {
+                    weights: [400],
+                    preload: false,
+                }),
+                // Only the resume sheet, the intro and the hero use Inter, so other pages never download it.
                 bunny('Inter', {
-                    weights: [400, 600, 700, 800],
+                    weights: [400, 500, 600, 700, 800],
                     styles: ['normal', 'italic'],
                     preload: false,
                 }),

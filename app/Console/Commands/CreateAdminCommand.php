@@ -18,12 +18,20 @@ class CreateAdminCommand extends Command
     /**
      * @var string
      */
-    protected $description = 'Create the portfolio admin account, or reset its password';
+    protected $description = 'Create the portfolio admin account, or reset its password. Where nothing can be typed, as on many hosts, the password is read from PORTFOLIO_ADMIN_PASSWORD.';
 
     public function handle(): int
     {
         $email = $this->argument('email') ?? text('Email address', required: true, validate: ['email' => 'email']);
-        $password = password('Password (at least 10 characters)', required: true, validate: ['password' => 'min:10']);
+        $password = $this->input->isInteractive()
+            ? password('Password (at least 10 characters)', required: true, validate: ['password' => 'min:10'])
+            : (string) getenv('PORTFOLIO_ADMIN_PASSWORD');
+
+        if (mb_strlen($password) < 10) {
+            $this->components->error('Set PORTFOLIO_ADMIN_PASSWORD to a password of at least 10 characters, then run this again.');
+
+            return self::FAILURE;
+        }
 
         User::query()->updateOrCreate(
             ['email' => $email],
