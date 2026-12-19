@@ -1969,101 +1969,41 @@ form[hidden] + .contact-success {
 [data-theme='light'] .sv-names{color:#15211f}
 [data-theme='light'] .sv-dev{box-shadow:0 8px 24px rgba(60,50,30,.14)}
 
-/* ---------- Signature ---------- */
-
-/*
- * Above the footer on the homepage: the name is built from stone pieces when
- * scrolling down and shatters when scrolling up (resources/js/broken-name.ts).
- * Every class starts with "sg"; the colours are fixed, so it stays dark in both themes.
- */
-.sg {
-    position: relative;
-    overflow: hidden;
-    height: 900px;
-    background-color: #141413;
-    font-family: Inter, system-ui, sans-serif;
-}
-
-.sg canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
-}
-
-.sg-say {
-    position: absolute;
-    left: 16px;
-    right: 16px;
-    bottom: 52px;
-    margin: 0;
-    text-align: center;
-    font-size: 17px;
-    line-height: 1.4;
-    color: #a7f5e9;
-    opacity: var(--say, 0);
-}
-
-.sg-say b {
-    font-weight: 700;
-    color: #ffffff;
-}
-
-.sg-pause {
-    position: absolute;
-    right: 20px;
-    bottom: 48px;
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    border: 1px solid #3f6b67;
-    background-color: #141c1c;
-    color: #a7f5e9;
-    cursor: pointer;
-}
-
-.sg-pause:hover {
-    border-color: #a7f5e9;
-}
-
-.sg-pause:focus-visible {
-    outline: 2px solid #a7f5e9;
-    outline-offset: 3px;
-}
-
-@media (max-width: 760px) {
-    .sg {
-        height: 760px;
-    }
-
-    .sg-say {
-        left: 20px;
-        right: 76px;
-        text-align: left;
-        font-size: 15px;
-    }
-}
-
 /* ---------- Footer ---------- */
 
-.footer-link {
-    display: flex;
-    align-items: center;
-    min-height: 2.75rem;
-    background: linear-gradient(var(--accent), var(--accent)) no-repeat left 70% / 0 1px;
-    transition:
-        color 0.2s,
-        background-size 0.3s ease-out;
-}
+/* The end of every page (script: page-end.ts). Dark is the original design; the light theme swaps the colours only. */
+.ft{--ft-bg:#07211F;--ft-line:#2DD4BF;--ft-ink:#FAF9F5;--ft-soft:#B5CFCB;--ft-label:#5EEAD4;--ft-accent:#2DD4BF;--ft-on-accent:#07211F;--ft-divider:#1D4844}
+[data-theme='light'] .ft{--ft-bg:#CFE9E2;--ft-line:#0F766E;--ft-ink:#0B2523;--ft-soft:#3F5F5A;--ft-label:#0F766E;--ft-accent:#0F766E;--ft-on-accent:#F5F0E6;--ft-divider:#A9CFC6}
+.ft,.ft *{box-sizing:border-box}
+.ft{position:relative;overflow:hidden;border-radius:44px 44px 0 0;border-top:2px solid var(--ft-line);padding:64px 24px 20px;background-color:var(--ft-bg);color:var(--ft-ink);font-family:Inter,system-ui,sans-serif}
+.ft p,.ft h2,.ft h3,.ft ul{margin:0;padding:0;list-style:none}
+.ft-wrap{max-width:1200px;margin:0 auto}
+.ft-top{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:40px 32px}
+.ft h2{font-size:clamp(32px,3.5vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.05;color:var(--ft-ink)}
+.ft-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.ft-go a{display:flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;border:2px solid var(--ft-accent);font-size:16px;font-weight:700;text-decoration:none;color:var(--ft-ink);transition:background-color .2s ease,color .2s ease}
+.ft-go a:first-child{background-color:var(--ft-accent);color:var(--ft-on-accent)}
+.ft-go a:first-child:hover{background-color:var(--ft-ink);color:var(--ft-bg)}
+.ft-go a:last-child:hover{background-color:var(--ft-accent);color:var(--ft-on-accent)}
+.ft h3{margin-bottom:8px;font-size:15px;font-weight:700;color:var(--ft-label)}
+.ft li a{display:inline-flex;align-items:center;min-height:32px;font-size:16px;font-weight:500;color:var(--ft-ink);text-decoration:none;background:linear-gradient(var(--ft-accent),var(--ft-accent)) 0 calc(50% + 11px)/0 2px no-repeat;transition:background-size .25s ease}
+.ft li a:hover{color:var(--ft-ink);background-size:100% 2px}
+.ft-local{margin-top:22px !important;font-size:15px;line-height:1.5;color:var(--ft-soft)}
+.ft-time{font-weight:800;color:var(--ft-ink);font-variant-numeric:tabular-nums}
+.ft a:focus-visible{outline:3px solid var(--ft-ink);outline-offset:3px;border-radius:8px}
+/* the name: strings of light. It stays in place; only the pointer moves it */
+.ft-name{position:relative;max-width:1440px;height:400px;margin:8px auto 0}
+.ft-name canvas{position:absolute;inset:0 -24px;width:calc(100% + 48px);height:100%;display:block;touch-action:pan-y;cursor:crosshair}
+.ft-hint{text-align:center;font-size:15px;color:var(--ft-soft)}
+.ft-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;margin-top:18px;padding-top:10px;border-top:1px solid var(--ft-divider);font-size:15px;color:var(--ft-soft)}
+.ft-end a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ft-ink);font-weight:700;text-underline-offset:4px}
+.ft-end a:hover{color:var(--ft-label)}
+.ft-links{display:flex;flex-wrap:wrap;gap:0 24px}
+@media (max-width:860px){.ft{border-radius:30px 30px 0 0;padding-top:48px}.ft-top{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-intro{grid-column:1/-1}.ft li a{min-height:40px}.ft-name{height:320px}}
+@media (max-width:700px){.ft-name{height:400px}}
+@media (prefers-reduced-motion:reduce){.ft *{transition:none !important}.ft-hint{display:none}}
 
-.footer-link:hover {
-    color: var(--accent);
-    background-size: 100% 1px;
-}
+/* Social icons (Contact section) */
 
 .social-link {
     display: grid;
@@ -2096,9 +2036,6 @@ a.social-link:focus-visible {
     transform: rotate(-8deg) scale(1.15);
 }
 
-.back-to-top:hover .icon {
-    animation: lift 0.7s ease-in-out;
-}
 
 /* ---------- Architecture ---------- */
 
@@ -2346,12 +2283,6 @@ a.social-link:focus-visible {
 
     70% {
         transform: translateY(-2px);
-    }
-}
-
-@keyframes lift {
-    50% {
-        transform: translateY(-6px);
     }
 }
 

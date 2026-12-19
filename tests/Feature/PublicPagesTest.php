@@ -31,7 +31,7 @@ class PublicPagesTest extends TestCase
         $this->get(route('home'))->assertOk()->assertSeeInOrder([
             'id="fi-intro"', 'FRONTEND', 'BACKEND', 'Skip intro', 'id="home"', 'Turning Ideas Into<br>Real Solutions.', '15+', 'Follow a car', 'Authentication', 'id="about"', 'id="skills"', 'Laravel (PHP)',
             'id="projects"', 'Rental House System', 'id="architecture"', 'no live server connection', 'REST API + authorization', 'id="experience"', 'Haramaya University',
-            'id="services"', 'Five services, one road.', 'Full-Stack Web Development', 'Consulting &amp; Technical Support', 'id="resume"', 'id="contact"', 'id="signature"',
+            'id="services"', 'Five services, one road.', 'Full-Stack Web Development', 'Consulting &amp; Technical Support', 'id="resume"', 'id="contact"', 'Have a project in mind?', 'https://github.com/Fike4628/', 'mailto:fiqadudiriba48@gmail.com', 'All rights reserved.',
         ], false);
     }
 

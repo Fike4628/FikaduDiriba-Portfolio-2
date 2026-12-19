@@ -1,4 +1,4 @@
-@props(['title' => null, 'description' => null, 'intro' => null, 'signature' => null])
+@props(['title' => null, 'description' => null, 'intro' => null])
 @php
     $sections = ['Home' => 'home', 'About' => 'about', 'Skills' => 'skills', 'Projects' => 'projects', 'Experience' => 'experience', 'Services' => 'services'];
     $homeUrl = request()->routeIs('home') ? '' : route('home');
@@ -50,33 +50,7 @@
             {{ $slot }}
         </main>
 
-        {{ $signature }}
-
-        <footer class="no-print border-t border-line bg-panel">
-            <div class="wrap flex flex-col gap-8 py-10" data-footer>
-                <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
-                    <a href="{{ $homeUrl }}#home" class="flex min-h-11 items-center gap-2 text-lg font-bold tracking-wide">
-                        <x-logo :ring="false" class="size-9 text-accent" />{{ Str::upper($profile->firstName()) }}.
-                    </a>
-                    <p class="text-accent">{{ $profile->tagline }}</p>
-                    <a href="#main" class="button button-outline back-to-top">Back to Top <x-icon name="arrow-up" class="size-4!" /></a>
-                </div>
-                <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
-                <nav aria-label="Footer" class="flex flex-wrap gap-x-6">
-                    @foreach ($sections as $label => $id)
-                        <a href="{{ $homeUrl }}#{{ $id }}" class="footer-link">{{ $label }}</a>
-                    @endforeach
-                    <a href="{{ route('resume') }}" class="footer-link">Resume</a>
-                    <a href="{{ $homeUrl }}#contact" class="footer-link">Contact</a>
-                </nav>
-                <x-social-links />
-                </div>
-                <div class="flex flex-wrap items-center justify-between gap-4 text-sm text-muted">
-                    <p>© {{ now()->year }} {{ $profile->name }}. All rights reserved.</p>
-                    <a href="{{ route('home') }}" class="needs-js footer-link">Replay intro</a>
-                </div>
-            </div>
-        </footer>
+        <x-site-footer />
     </div>
 </body>
 </html>

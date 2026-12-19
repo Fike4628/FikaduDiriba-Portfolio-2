@@ -1,7 +1,7 @@
 import { initJourney, initTimeline } from './journey';
 import { initPointerEffects } from './pointer';
 import { initCounters, initMediaReveals, initParallax, initReveals, initWordReveals } from './scroll';
-import { initAbout, initFooter, initProjects, initResume, initSkills } from './sections';
+import { initAbout, initProjects, initResume, initSkills } from './sections';
 
 /**
  * Entry point of the motion layer. It is loaded on demand, after the page works,
@@ -20,6 +20,5 @@ export function initAnimations(): void {
     initJourney();
     initTimeline();
     initResume();
-    initFooter();
     initPointerEffects();
 }

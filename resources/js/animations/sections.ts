@@ -98,20 +98,3 @@ export function initResume(): void {
 
     playOnEnter(entrance, preview, 'top 75%');
 }
-
-/** Footer: rows, links and icons arrive together the moment its top edge shows, since it may never scroll higher. */
-export function initFooter(): void {
-    const footer = document.querySelector<HTMLElement>('[data-footer]');
-
-    if (!footer || !canEnter(footer)) {
-        return;
-    }
-
-    const entrance = gsap
-        .timeline()
-        .from(footer.children, { opacity: 0, y: 24, stagger: 0.1 })
-        .from(select('nav a', footer), { opacity: 0, y: 12, stagger: 0.04, duration: 0.5 }, 0.15)
-        .from(select('.social-link', footer), { scale: 0, stagger: 0.05, duration: 0.6, ease: 'back.out(2)', clearProps: 'transform' }, 0.25);
-
-    playOnEnter(entrance, footer, 'top 98%');
-}

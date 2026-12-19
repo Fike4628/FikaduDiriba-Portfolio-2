@@ -1,9 +1,9 @@
 import { initArchitecture } from './architecture';
-import { initSignature } from './broken-name';
 import { initCanvases } from './canvases';
 import { initContactForm } from './contact';
 import { initNavigation, initOffscreenPause, initSkillFilter, initTheme } from './interface';
 import { prefersReducedMotion } from './motion';
+import { initPageEnd } from './page-end';
 import { initRoadHero } from './road-hero';
 import { initServiceRoad } from './service-road';
 import { initTerminal } from './terminal';
@@ -18,7 +18,7 @@ initTerminal();
 initCanvases();
 initRoadHero();
 initServiceRoad();
-initSignature();
+initPageEnd();
 
 if (document.querySelector('#site') && !prefersReducedMotion()) {
     import('./animations').then(({ initAnimations }) => initAnimations());

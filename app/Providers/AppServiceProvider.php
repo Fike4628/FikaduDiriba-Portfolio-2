@@ -47,11 +47,11 @@ class AppServiceProvider extends ServiceProvider
     private function shareViewData(): void
     {
         View::composer(
-            ['components.layouts.*', 'pages.*', 'projects.*', 'auth.*', 'admin.profile'],
+            ['components.layouts.*', 'components.site-footer', 'pages.*', 'projects.*', 'auth.*', 'admin.profile'],
             fn (ViewContract $view) => $view->with('profile', Profile::current()),
         );
 
-        View::composer('components.social-links', fn (ViewContract $view) => $view->with(
+        View::composer(['components.social-links', 'components.site-footer'], fn (ViewContract $view) => $view->with(
             'socialLinks',
             once(fn () => SocialLink::query()->sorted()->get()),
         ));
